@@ -13,7 +13,7 @@ public class health : MonoBehaviour
     private Vector3 spawnPosition;
     private movement moveScript;
     private Rigidbody2D rb;
-    private bool dead = false;
+    public bool dead = false;
 
     void Start()
     {
