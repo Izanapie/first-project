@@ -6,6 +6,10 @@ public class health : MonoBehaviour
     public int maxhealth = 100;
     private int curhealth;
 
+    [Header("звук")]
+    public AudioSource sfx;
+    public AudioClip deathsound;
+
     private Vector3 spawnPosition;
     private movement moveScript;
     private Rigidbody2D rb;
@@ -14,9 +18,15 @@ public class health : MonoBehaviour
     void Start()
     {
         curhealth = maxhealth;
-        spawnPosition = transform.position; // точка респавна
+        spawnPosition = transform.position; //  стартовая точка респавна
         moveScript = GetComponent<movement>();
         rb = GetComponent<Rigidbody2D>();
+        if (sfx == null) sfx = GetComponent<AudioSource>();
+    }
+
+    public void setcheckpoint(Vector3 newpos)
+    {
+        spawnPosition = newpos; // смена чекпоинта при условиях
     }
 
     public void takedamage(int amount)
@@ -34,6 +44,11 @@ public class health : MonoBehaviour
     private IEnumerator DieAndRespawn()
     {
         dead = true;
+
+        if (sfx != null && deathsound != null)
+        {
+            sfx.PlayOneShot(deathsound);
+        }
 
         // труп не двигается сам по себе
         if (moveScript != null) moveScript.enabled = false;
