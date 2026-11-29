@@ -3,11 +3,11 @@ using UnityEngine;
 public class camera : MonoBehaviour
 {
     [Header("объект")]
-    public Transform target;         
+    public Transform target;
 
     [Header("еастройки")]
-    public float speed = 5f;    
-    public Vector3 offset = new Vector3(0f, 1.5f, -10f); 
+    public float speed = 5f;
+    public Vector3 offset = new Vector3(0f, 1.5f, -10f);
 
     void LateUpdate()
     {
