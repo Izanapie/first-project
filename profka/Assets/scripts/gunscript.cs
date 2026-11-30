@@ -30,6 +30,8 @@ public class gunscript : MonoBehaviour
     public float aimrange = 8f;             // радиус
     public float aimtorque = 35f;           // сила притягивания руки 
     public float aimangleoffset = 90f;      // костыль для авитоаима, иначе римский салют
+    public float aimdamping = 8f;           // тормоз с пушкой
+    public float freedamping = 0.5f; // тормоз без пушки
 
     [Header("состояние")]
     public bool hasweapon = false;          // есть ли сейчас пушка в руках
@@ -44,10 +46,12 @@ public class gunscript : MonoBehaviour
 
     private float nextfiretime = 0f;
     private Rigidbody2D armrb;
-
+    private movement movescript;
     void Start()
     {
         armrb = GetComponent<Rigidbody2D>();
+        if (playerrb != null) movescript = playerrb.GetComponent<movement>();
+        if (armrb != null) armrb.angularDamping = hasweapon ? aimdamping : freedamping;
 
         // на старте руки пустые
         if (!hasweapon && gunrenderer != null)
@@ -74,19 +78,32 @@ public class gunscript : MonoBehaviour
 
     void FixedUpdate()
     {
-        // нет пушки  значи без автоаима
-        if (!hasweapon || enemytarget == null || armrb == null) return;
+        // нет пушки — нет наводки, рука просто болтается
+        if (!hasweapon || armrb == null) return; // [*] убрали отсюда проверку enemytarget
 
-        float distance = Vector2.Distance(transform.position, enemytarget.position);
+        float targetangle; // [+]
+        bool lookleft;     // [+]
 
-        if (distance <= aimrange)
+        bool inrange = enemytarget != null && enemytarget.gameObject.activeInHierarchy &&
+            Vector2.Distance(transform.position, enemytarget.position) <= aimrange; // [+]
+
+        if (inrange) // [*]
         {
             Vector2 dir = enemytarget.position - transform.position;
-            float targetangle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg + aimangleoffset;
-
-            float angleDiff = Mathf.DeltaAngle(armrb.rotation, targetangle);
-            armrb.AddTorque(angleDiff * aimtorque * Time.fixedDeltaTime);
+            targetangle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg + aimangleoffset; // [*] убрали float
+            lookleft = dir.x < 0f; // [+]
         }
+        else // [+] враг вне зоны — держим пушку по направлению прыжка игрока
+        {
+            int dir = (movescript != null) ? movescript.lookdir : 1; // [+]
+            targetangle = (dir < 0 ? 180f : 0f) + aimangleoffset;    // [+]
+            lookleft = dir < 0;                                      // [+]
+        }
+
+        if (gunrenderer != null) gunrenderer.flipY = lookleft; // [+]
+
+        float angleDiff = Mathf.DeltaAngle(armrb.rotation, targetangle);
+        armrb.AddTorque(angleDiff * aimtorque * Time.fixedDeltaTime);
     }
 
     void Shoot() // что происходит во время выстрела
@@ -142,12 +159,14 @@ public class gunscript : MonoBehaviour
         }
 
         hasweapon = true;
+        if (armrb != null) armrb.angularDamping = aimdamping;
     }
 
     public void dropweapon()
     {
         hasweapon = false;
         curammo = 0;
+        if (armrb != null) armrb.angularDamping = freedamping;
 
         if (gunrenderer != null)
         {

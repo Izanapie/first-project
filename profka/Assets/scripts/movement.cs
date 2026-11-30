@@ -7,6 +7,7 @@ public class movement : MonoBehaviour
     public bool player1 = true;
     [Header("физика")]
     public Rigidbody2D rb; // сюда закинуть объект 
+    public SpriteRenderer sr; // спрайт тела для разворота
 
     [Header("наклон")]
     public float maxtiltangle = 78f; // вцелом понятно и по названиям
@@ -29,12 +30,14 @@ public class movement : MonoBehaviour
     private bool grounded; // на земле или нет
     private float curangle = 0f; // тек. угол
     private int prevaimdirection = 0;    // предыдущее направление прыжка 1 = влево -1 = вправо 
+    [HideInInspector] public int lookdir = 1;
     private bool jumpt = false; // прыгнул или нет
     private bool holding = false; // удержание кнопки или нет
 
     void Start()
     {
         rb.centerOfMass = complace; // подвязывание рб центра массы к тому центру массы
+        if (sr == null) sr = GetComponent<SpriteRenderer>();
     }
 
     void Update() // update - каждый кадр fixedupdate - условно говоря физический кадр
@@ -52,7 +55,8 @@ public class movement : MonoBehaviour
         {
             holding = true;
             prevaimdirection = 1;
-
+            if (sr != null) sr.flipX = true; // чтобы смотрело влево
+            lookdir = -1;
 
             float speed = curangle < 0f ? tiltspeed * 2.2f : tiltspeed; // и отклонение
             curangle = Mathf.MoveTowards(curangle, maxtiltangle, speed * Time.deltaTime);
@@ -61,7 +65,8 @@ public class movement : MonoBehaviour
         {
             holding = true;
             prevaimdirection = -1;
-
+            if (sr != null) sr.flipX = false; // чтобы смотрело вправо
+            lookdir = 1;
             float speed = curangle > 0f ? tiltspeed * 2.2f : tiltspeed;
             curangle = Mathf.MoveTowards(curangle, -maxtiltangle, speed * Time.deltaTime);
         }
