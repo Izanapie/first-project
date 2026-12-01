@@ -6,6 +6,7 @@ public class Projectile : MonoBehaviour
     public int damage = 25;
     public float lifetime = 2.5f;
     public float knockback = 5f; // отбрасывание
+    public float spin = 0f;
 
     public GameObject owner; // кто выстрелил
     private Rigidbody2D rb;
@@ -15,6 +16,7 @@ public class Projectile : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         // снаряд летит справа
         rb.linearVelocity = transform.right * speed;
+        rb.angularVelocity = spin;
         Destroy(gameObject, lifetime); // смэрть объекта через время
     }
 
