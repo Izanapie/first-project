@@ -4,18 +4,20 @@ using TMPro;
 public class roundexit : MonoBehaviour
 {
     [Header("окно выхода и движение")]
-    public float windowtime = 2f;      
+    public float windowtime = 1.5f;      
     public Transform exitobject;         
-    public Vector3 moveoffset = new Vector3(0f, 3f, 0f); 
+    public Vector3 moveoffset = new Vector3(0f, 3f, 0f);
+    public float rotateoffset = 0f; // закрытие для люка
+    public bool easein = true; //разгон
 
     [Header("звук (опционально)")]
     public AudioSource sfx;
     public AudioClip exitsound;
 
     [Header("экран конца матча (опционально)")]
-    public GameObject gameoverpanel;        // панель победителя на Canvas
-    public TMP_Text winnertext;             // текст победителя
-    public TMP_Text scoretext;              // счёт
+    public GameObject gameoverpanel; // панель победителя на Canvas
+    public TMP_Text winnertext; // текст победителя
+    public TMP_Text scoretext; // счёт
 
     private bool triggered = false;
     private bool roundended = false;
@@ -25,6 +27,8 @@ public class roundexit : MonoBehaviour
 
     private Vector3 startpos;
     private Vector3 endpos;
+    private Quaternion startrot;
+    private Quaternion endrot;  
 
     void Start()
     {
@@ -34,6 +38,8 @@ public class roundexit : MonoBehaviour
         {
             startpos = exitobject.position;
             endpos = startpos + moveoffset;
+            startrot = exitobject.rotation;
+            endrot = startrot * Quaternion.Euler(0f, 0f, rotateoffset);
         }
 
         updatescoreui();
@@ -85,13 +91,16 @@ public class roundexit : MonoBehaviour
     {
         if (!triggered || roundended) return;
 
-        timer -= Time.deltaTime;
+        float speed = (p1in && p2in) ? 2.5f : 1f;
+        timer -= Time.deltaTime * speed;
 
         // двигаем фуру/вертолёт/люк пока идёт окно
         if (exitobject != null && windowtime > 0f)
         {
             float progress = 1f - Mathf.Clamp01(timer / windowtime);
-            exitobject.position = Vector3.Lerp(startpos, endpos, progress);
+            float t = easein ? progress * progress : progress;
+            exitobject.position = Vector3.Lerp(startpos, endpos, t); 
+            exitobject.rotation = Quaternion.Lerp(startrot, endrot, t); 
         }
 
         if (timer <= 0f)
