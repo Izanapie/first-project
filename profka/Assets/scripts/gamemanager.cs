@@ -6,6 +6,7 @@ public class gamemanager : MonoBehaviour
     // стасик чтобы не сбрасывало
     public static int p1score = 0;
     public static int p2score = 0;
+    public static int lastloser = 0;
     public static int targetscore = 3; // до скольки очков играем
     public static int moddifficulty = 0; // сложность модов
 
@@ -90,6 +91,7 @@ public class gamemanager : MonoBehaviour
     {
         p1score = 0;
         p2score = 0;
+        lastloser = 0;
         lastmap = "";
         loadnextmap();
     }
@@ -98,7 +100,9 @@ public class gamemanager : MonoBehaviour
     {
         p1score = 0;
         p2score = 0;
+        lastloser = 0;
         Time.timeScale = 1f;
+        Time.fixedDeltaTime = 0.02f;
         SceneManager.LoadScene(savedmenu);
     }
 }

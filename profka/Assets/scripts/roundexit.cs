@@ -114,6 +114,9 @@ public class roundexit : MonoBehaviour
         roundended = true;
         gamemanager.addpoints(p1in, p2in);
         updatescoreui();
+        if (p1in && !p2in) gamemanager.lastloser = 2;
+        else if (p2in && !p1in) gamemanager.lastloser = 1;
+        else gamemanager.lastloser = 0;
 
         int win = gamemanager.getwinner();
 

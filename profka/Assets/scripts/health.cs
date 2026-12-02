@@ -13,11 +13,13 @@ public class health : MonoBehaviour
     private Vector3 spawnPosition;
     private movement moveScript;
     private Rigidbody2D rb;
-    public bool dead = false;
+    [HideInInspector] public bool dead = false;
+    [HideInInspector] public bool oneshot = false;
 
     void Start()
     {
         curhealth = maxhealth;
+        curhealth = oneshot ? 1 : maxhealth;
         spawnPosition = transform.position; //  стартовая точка респавна
         moveScript = GetComponent<movement>();
         rb = GetComponent<Rigidbody2D>();
@@ -64,8 +66,8 @@ public class health : MonoBehaviour
         transform.rotation = Quaternion.identity;
         rb.linearVelocity = Vector2.zero;
         rb.angularVelocity = 0f;
-
         curhealth = maxhealth;
+        curhealth = oneshot ? 1 : maxhealth;
         if (moveScript != null) moveScript.enabled = true;
         dead = false;
     }

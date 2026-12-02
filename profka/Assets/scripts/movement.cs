@@ -31,6 +31,7 @@ public class movement : MonoBehaviour
     private float curangle = 0f; // тек. угол
     private int prevaimdirection = 0;    // предыдущее направление прыжка 1 = влево -1 = вправо 
     [HideInInspector] public int lookdir = 1;
+    [HideInInspector] public bool inverted = false;
     private bool jumpt = false; // прыгнул или нет
     private bool holding = false; // удержание кнопки или нет
 
@@ -49,7 +50,12 @@ public class movement : MonoBehaviour
 
         bool releasedLeft = player1 ? Keyboard.current.aKey.wasReleasedThisFrame : Keyboard.current.leftArrowKey.wasReleasedThisFrame;
         bool releasedRight = player1 ? Keyboard.current.dKey.wasReleasedThisFrame : Keyboard.current.rightArrowKey.wasReleasedThisFrame;
-
+        if (inverted)
+        {
+            bool tmp = holdLeft;
+            holdLeft = holdRight;
+            holdRight = tmp;
+        }
 
         if (holdLeft && !holdRight) // если удерживается кнопка влево то
         {
