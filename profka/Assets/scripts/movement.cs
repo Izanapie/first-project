@@ -50,12 +50,12 @@ public class movement : MonoBehaviour
 
         bool releasedLeft = player1 ? Keyboard.current.aKey.wasReleasedThisFrame : Keyboard.current.leftArrowKey.wasReleasedThisFrame;
         bool releasedRight = player1 ? Keyboard.current.dKey.wasReleasedThisFrame : Keyboard.current.rightArrowKey.wasReleasedThisFrame;
-        if (inverted)
-        {
-            bool tmp = holdLeft;
-            holdLeft = holdRight;
-            holdRight = tmp;
-        }
+
+        var p1Left = inverted ? Keyboard.current.dKey : Keyboard.current.aKey;
+        var p1Right = inverted ? Keyboard.current.aKey : Keyboard.current.dKey; 
+
+        var p2Left = inverted ? Keyboard.current.rightArrowKey : Keyboard.current.leftArrowKey; 
+        var p2Right = inverted ? Keyboard.current.leftArrowKey : Keyboard.current.rightArrowKey; 
 
         if (holdLeft && !holdRight) // если удерживается кнопка влево то
         {
