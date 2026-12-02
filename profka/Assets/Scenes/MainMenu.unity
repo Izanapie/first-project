@@ -978,7 +978,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::gamemanager
   mapnames:
-  - SampleScene
+  - map1
   menuscene: MainMenu
 --- !u!1 &165558907
 GameObject:
