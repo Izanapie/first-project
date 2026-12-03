@@ -4,7 +4,7 @@ public class balls : MonoBehaviour
 {
     public Transform p1;
     public Transform p2;
-    public Sprite ballsprite;           // стандартный Circle
+    public Sprite ballsprite; 
     public float spawninterval = 0.85f;
 
     private float timer = 0f;

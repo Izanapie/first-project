@@ -3,132 +3,112 @@ using UnityEngine.InputSystem;
 
 public class movement : MonoBehaviour
 {
-    [Header("игрок 1 или 2")]
+    [Header("игрок и ссылки")]
     public bool player1 = true;
-    [Header("физика")]
-    public Rigidbody2D rb; // сюда закинуть объект 
-    public SpriteRenderer sr; // спрайт тела для разворота
+    public Rigidbody2D rb;
+    public SpriteRenderer sr;
+    public Transform groundcheck;
+    public float groundradius = 0.2f;
+    public LayerMask groundlayer;
 
-    [Header("наклон")]
-    public float maxtiltangle = 78f; // вцелом понятно и по названиям
-    public float tiltspeed = 160f;
-    public float returnspeed = 2f;
+    [Header("физика и прыжок")]
+    public float jumpforce = 11f;
+    public float sidejumpforce = 6.5f;
+    public float inertia = 0.915f;
+    public float friction = 0.98f;
+    public float maxtiltangle = 35f;
+    public float tiltspeed = 180f;
 
-    [Header("прыжок")]
-    public float Force = 12f; // сила прыжка
-    public float mintiltangle = 15f; // минимальный угол на который можно прыгнуть
-    [Range(0f, 1f)]
-    public float inertia = 0.55f; // кэф инерции
-    public float friction = 0.95f; // кэф трения
-    public Vector2 complace = new Vector2(0f, -1f); // complace - расположение центра массы, следовательно это меняет его положение
+    [HideInInspector] public int lookdir = 1;// 1 = вправо, -1 = влево (для пушки без цели)
+    [HideInInspector] public bool inverted = false; // для мода "Пьяное управление"
 
-    [Header("проверка приземления")]
-    public Transform groundCheck;
-    public float checkRadius = 0.25f; // радиус круга который проверяет приземление
-    public LayerMask groundLayer; // землёй считаются объекты слоя ground
-
-    private bool grounded; // на земле или нет
-    private float curangle = 0f; // тек. угол
-    private int prevaimdirection = 0;    // предыдущее направление прыжка 1 = влево -1 = вправо 
-    [HideInInspector] public int lookdir = 1;
-    [HideInInspector] public bool inverted = false;
-    private bool jumpt = false; // прыгнул или нет
-    private bool holding = false; // удержание кнопки или нет
+    private bool grounded;
+    private bool isholding;
+    private float curangle = 0f;
+    private int prevaimdirection = 0; // 1 = влево, -1 = вправо
 
     void Start()
     {
-        rb.centerOfMass = complace; // подвязывание рб центра массы к тому центру массы
+        if (rb == null) rb = GetComponent<Rigidbody2D>();
         if (sr == null) sr = GetComponent<SpriteRenderer>();
     }
 
-    void Update() // update - каждый кадр fixedupdate - условно говоря физический кадр
+    void Update()
     {
-        if (Keyboard.current == null) return; // управление, надо будет чутка переделать когда сплитскрин надо будет делать, да и кнопки получше
+        if (Keyboard.current == null) return;
 
-        bool holdLeft = player1 ? Keyboard.current.aKey.isPressed : Keyboard.current.leftArrowKey.isPressed;
-        bool holdRight = player1 ? Keyboard.current.dKey.isPressed : Keyboard.current.rightArrowKey.isPressed;
+        // проверка земли
+        Vector2 checkpos = groundcheck != null
+            ? (Vector2)groundcheck.position
+            : (Vector2)transform.position + Vector2.down * 0.5f;
+        grounded = Physics2D.OverlapCircle(checkpos, groundradius, groundlayer);
 
-        bool releasedLeft = player1 ? Keyboard.current.aKey.wasReleasedThisFrame : Keyboard.current.leftArrowKey.wasReleasedThisFrame;
-        bool releasedRight = player1 ? Keyboard.current.dKey.wasReleasedThisFrame : Keyboard.current.rightArrowKey.wasReleasedThisFrame;
+        // подмена самих клавиш при "Пьяном управлении"
+        var leftKey = player1
+            ? (inverted ? Keyboard.current.dKey : Keyboard.current.aKey)
+            : (inverted ? Keyboard.current.rightArrowKey : Keyboard.current.leftArrowKey);
 
-        var p1Left = inverted ? Keyboard.current.dKey : Keyboard.current.aKey;
-        var p1Right = inverted ? Keyboard.current.aKey : Keyboard.current.dKey; 
+        var rightKey = player1
+            ? (inverted ? Keyboard.current.aKey : Keyboard.current.dKey)
+            : (inverted ? Keyboard.current.leftArrowKey : Keyboard.current.rightArrowKey);
 
-        var p2Left = inverted ? Keyboard.current.rightArrowKey : Keyboard.current.leftArrowKey; 
-        var p2Right = inverted ? Keyboard.current.leftArrowKey : Keyboard.current.rightArrowKey; 
+        bool holdLeft = leftKey.isPressed;
+        bool holdRight = rightKey.isPressed;
+        isholding = false;
 
-        if (holdLeft && !holdRight) // если удерживается кнопка влево то
+        if (holdLeft && !holdRight)
         {
-            holding = true;
+            isholding = true;
             prevaimdirection = 1;
-            if (sr != null) sr.flipX = true; // чтобы смотрело влево
             lookdir = -1;
-
-            float speed = curangle < 0f ? tiltspeed * 2.2f : tiltspeed; // и отклонение
-            curangle = Mathf.MoveTowards(curangle, maxtiltangle, speed * Time.deltaTime);
+            if (sr != null) sr.flipX = true;
+            curangle = Mathf.MoveTowards(curangle, maxtiltangle, tiltspeed * Time.deltaTime);
         }
-        else if (holdRight && !holdLeft) // то же самое но для вправо
+        else if (holdRight && !holdLeft)
         {
-            holding = true;
+            isholding = true;
             prevaimdirection = -1;
-            if (sr != null) sr.flipX = false; // чтобы смотрело вправо
             lookdir = 1;
-            float speed = curangle > 0f ? tiltspeed * 2.2f : tiltspeed;
-            curangle = Mathf.MoveTowards(curangle, -maxtiltangle, speed * Time.deltaTime);
+            if (sr != null) sr.flipX = false;
+            curangle = Mathf.MoveTowards(curangle, -maxtiltangle, tiltspeed * Time.deltaTime);
         }
-        else //иначе возвращение
+        else
         {
-            holding = false;
-            curangle = Mathf.Lerp(curangle, 0f, Time.deltaTime * returnspeed);
+            curangle = Mathf.MoveTowards(curangle, 0f, tiltspeed * 1.5f * Time.deltaTime);
         }
 
-        // Отпустили кнопку — прыжок
-        if ((releasedLeft && prevaimdirection == 1) || (releasedRight && prevaimdirection == -1))
+        transform.rotation = Quaternion.Euler(0f, 0f, curangle);
+
+        // прыжок при отпускании кнопки на земле
+        bool released = (leftKey.wasReleasedThisFrame && !holdRight) ||
+                        (rightKey.wasReleasedThisFrame && !holdLeft);
+
+        if (grounded && released && prevaimdirection != 0)
         {
-            if (grounded)
-            {
-                jumpt = true;
-            }
+            Jump();
         }
     }
 
-    void FixedUpdate() 
+    void FixedUpdate()
     {
-        grounded = Physics2D.OverlapCircle(groundCheck.position, checkRadius, groundLayer); // при приземлении
+        if (rb == null) return;
 
-        rb.MoveRotation(curangle);
-        rb.angularVelocity = 0f;
-
-        if (grounded && !jumpt && !holding)
+        if (grounded && !isholding)
         {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x * friction, rb.linearVelocity.y); // гасить скорость
-        }
-
-        if (jumpt)
-        {
-            Jump();
-            jumpt = false;
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x * friction, rb.linearVelocity.y);
         }
     }
 
     void Jump()
     {
+        if (rb == null) return;
 
-        float jumpingangle = curangle; // угол прыжка будет равен текущему углу, ставим значение как mintiltangle для прыжка в зависимости от направления(похоже что переделаю)
-        if (prevaimdirection == 1 && jumpingangle < mintiltangle)
-        {
-            jumpingangle = mintiltangle;
-        }
-        else if (prevaimdirection == -1 && jumpingangle > -mintiltangle)
-        {
-            jumpingangle = -mintiltangle;
-        }
-        Vector2 jumpDir = Quaternion.Euler(0f, 0f, jumpingangle) * Vector2.up; // непосредственно прыжок
-        float curvelx = rb.linearVelocity.x;
-        bool samedir = (jumpDir.x * curvelx) > 0f;
-        float keptvelx = samedir ? curvelx * inertia : curvelx * 0.15f;
+        float keptvelx = rb.linearVelocity.x * inertia;
+        float jumpdir = -prevaimdirection; 
 
-        rb.linearVelocity = new Vector2(keptvelx, 0f);
-        rb.AddForce(jumpDir * Force, ForceMode2D.Impulse);
+        rb.linearVelocity = new Vector2(keptvelx + jumpdir * sidejumpforce, jumpforce);
+
+        curangle = 0f;
+        transform.rotation = Quaternion.identity;
     }
 }
