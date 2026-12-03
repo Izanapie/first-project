@@ -4,6 +4,8 @@ using TMPro;
 
 public class modifiermanager : MonoBehaviour
 {
+    public static bool invertcontrols = false;
+
     [Header("игроки и камеры")]
     public movement p1move;
     public movement p2move;
@@ -14,11 +16,11 @@ public class modifiermanager : MonoBehaviour
     public TMP_Text modlisttext;
 
     [Header("настройки простых модов")]
-    public GameObject rainparticles;// система частиц дождя (выкл по умолчанию)
-    public GameObject darknessoverlay;      // чёрный квадрат Visible Outside Mask (выкл по умолчанию)
-    public GameObject p1darkmask;           // SpriteMask на P1 (выкл по умолчанию)
-    public GameObject p2darkmask;           // SpriteMask на P2 (выкл по умолчанию)
-    public WeaponData brickweapon;          // карточка кирпича для мода "Догони меня кирпич"
+    public GameObject rainparticles;
+    public GameObject darknessoverlay;
+    public GameObject p1darkmask;
+    public GameObject p2darkmask;
+    public WeaponData brickweapon;
 
     [Header("объекты угроз и событий (выкл по умолчанию)")]
     public GameObject fallingballsObj;
@@ -36,6 +38,7 @@ public class modifiermanager : MonoBehaviour
 
     private health h1;
     private health h2;
+
 
     // 0:Дождь, 1:Луна, 2:Мячики, 3:x2 Скорость, 4:Тьма, 5:Зазеркалье,
     // 6:Бомбардировка, 7:Червяк, 8:Блок, 9:Свап, 10:Пол-лава, 11:Ветер,
@@ -68,6 +71,7 @@ public class modifiermanager : MonoBehaviour
         // гарантированный сброс времени от предыдущего раунда
         Time.timeScale = 1f;
         Time.fixedDeltaTime = 0.02f;
+        invertcontrols = false;
     }
 
     void Start()
@@ -96,6 +100,9 @@ public class modifiermanager : MonoBehaviour
             applymodifier(chosen[i]);
             labels.Add("• " + allnames[chosen[i]]);
         }
+        bool hasmirror = chosen.Contains(5);
+        bool hasdrunk = chosen.Contains(16);
+        invertcontrols = hasmirror ^ hasdrunk;
 
         if (modlisttext != null)
         {
@@ -120,9 +127,6 @@ public class modifiermanager : MonoBehaviour
             // исключаем конфликтующие пары
             if (id == 14 && result.Contains(15)) continue; // кирпич + без аима
             if (id == 15 && result.Contains(14)) continue;
-            if (id == 5 && result.Contains(16)) continue;  // зазеркалье + пьяное управление
-            if (id == 16 && result.Contains(5)) continue;
-
             // лимит на тяжёлые экранные угрозы
             bool ishazard = (id == 2 || id == 6 || id == 7 || id == 8 || id == 17 || id == 18);
             if (ishazard)
@@ -202,26 +206,24 @@ public class modifiermanager : MonoBehaviour
                 break;
 
             case 13: // Бешеная отдача
-                foreach (var g in FindObjectsByType<gunscript>()) 
+                foreach (var g in FindObjectsByType<gunscript>())
                     g.recoilmult = 2.8f;
                 break;
 
             case 14: // Догони меня кирпич
                 if (brickweapon != null && brickweapon.gunsprite != null)
                 {
-                    foreach (var sp in FindObjectsByType<weaponspawner>()) 
+                    foreach (var sp in FindObjectsByType<weaponspawner>())
                         sp.weapons = new WeaponData[] { brickweapon };
                 }
                 break;
 
             case 15: // Без автоаима
-                foreach (var g in FindObjectsByType<gunscript>()) 
+                foreach (var g in FindObjectsByType<gunscript>())
                     g.aimrange = 0f;
                 break;
 
             case 16: // Пьяное управление
-                if (p1move != null) p1move.inverted = true;
-                if (p2move != null) p2move.inverted = true;
                 break;
 
             case 17: // Старый Бог
@@ -263,9 +265,11 @@ public class modifiermanager : MonoBehaviour
             timer = 0f;
             return;
         }
+        Vector2 checkpos = (m.groundCheck != null)
+            ? (Vector2)m.groundCheck.position
+            : (Vector2)m.transform.position + Vector2.down * 0.55f;
 
-        // проверка касания земли 
-        bool onground = Physics2D.OverlapCircle(m.transform.position + Vector3.down * 0.55f, 0.25f, LayerMask.GetMask("Ground"));
+        bool onground = Physics2D.OverlapCircle(checkpos, m.checkRadius, m.groundLayer);
         if (onground)
         {
             timer += Time.deltaTime;

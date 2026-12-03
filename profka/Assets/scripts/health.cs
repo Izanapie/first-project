@@ -39,6 +39,8 @@ public class health : MonoBehaviour
 
         if (curhealth <= 0)
         {
+            gunscript gun = GetComponentInChildren<gunscript>(); 
+            if (gun != null) gun.dropweapon();
             StartCoroutine(DieAndRespawn());
         }
     }

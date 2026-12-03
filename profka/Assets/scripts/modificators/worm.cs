@@ -5,7 +5,8 @@ public class worm : MonoBehaviour
 {
     public Transform p1;
     public Transform p2;
-    public Sprite wormsprite;              
+    public Sprite wormsprite;
+    public Color wormcolor = new Color(0.85f, 0.22f, 0.32f, 1f);
     public float cooldown = 6f;
 
     [Header("размер и сегменты")]
@@ -67,8 +68,8 @@ public class worm : MonoBehaviour
         lr.sortingOrder = 14;
         lr.startWidth = 0.08f;
         lr.endWidth = 0.08f;
-        lr.startColor = new Color(1f, 0.4f, 0f, 0.8f);
-        lr.endColor = new Color(1f, 0.4f, 0f, 0.8f);
+        lr.startColor = new Color(1f, 0.4f, 0f, 1f);
+        lr.endColor = new Color(1f, 0.4f, 0f, 1f);
         lr.positionCount = 37; //плавная длинная дуга
 
         for (int i = 0; i <= 36; i++)
@@ -90,17 +91,16 @@ public class worm : MonoBehaviour
             GameObject seg = new GameObject("WormSeg_" + i);
             SpriteRenderer sr = seg.AddComponent<SpriteRenderer>();
             sr.sprite = spr;
-            sr.sortingOrder = 12 - (i > 0 ? 1 : 0);
+            sr.sortingOrder = 12;
 
             float tsize = (segmentcount > 1) ? (float)i / (segmentcount - 1) : 0f;
             float scale = (i == 0) ? 1.45f : Mathf.Lerp(1.25f, 0.6f, tsize);
             seg.transform.localScale = Vector3.one * scale;
             radii[i] = scale * 0.48f;
 
-            // голова чуть ярче, тело чередуется по оттенку
-            sr.color = (i == 0)
-                ? new Color(0.95f, 0.2f, 0.3f)
-                : ((i % 2 == 0) ? new Color(0.8f, 0.25f, 0.35f) : new Color(0.68f, 0.2f, 0.3f));
+            Color solid = wormcolor;
+            solid.a = 1f;
+            sr.color = solid;
 
             seg.SetActive(false);
             segments[i] = seg;
