@@ -1,60 +1,42 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class splitscreen : MonoBehaviour
 {
-    // static чтобы в меню использовать
-    public static bool horizontal = false;
+    public static bool horizontal = false; // false = лево/право, true = верх/низ
 
-    [Header("камеры игроков")]
     public Camera cam1;
     public Camera cam2;
-
-    [Header("зум для режимов")]
-    public float vertsize = 6.5f;   // зум вертикального режима
-    public float horizsize = 5f;    // зум горизонтального режима
-
-    [Header("разделитель")]
-    public GameObject vertline;     // вертикаль
-    public GameObject horizline;    // горизонталь
+    public float baseorthosize = 6.5f;     // базовый зум камеры
 
     void Start()
     {
         applysplit();
     }
 
-    void Update()
-    {
-        // на таб менять режим, пока для теста, дальше хз
-        if (Keyboard.current != null && Keyboard.current.tabKey.wasPressedThisFrame)
-        {
-            horizontal = !horizontal;
-            applysplit();
-        }
-    }
-
     public void applysplit()
     {
         if (cam1 == null || cam2 == null) return;
 
-        if (!horizontal)
+        if (horizontal)
         {
-            // вертикальный сплит 
-            cam1.rect = new Rect(0f, 0f, 0.5f, 1f);
-            cam2.rect = new Rect(0.5f, 0f, 0.5f, 1f);
-            cam1.orthographicSize = vertsize;
-            cam2.orthographicSize = vertsize;
+            // верх и низ
+            cam1.rect = new Rect(0f, 0.5f, 1f, 0.5f);
+            cam2.rect = new Rect(0f, 0f, 1f, 0.5f);
         }
         else
         {
-            // горизонтальный сплит 
-            cam1.rect = new Rect(0f, 0.5f, 1f, 0.5f);
-            cam2.rect = new Rect(0f, 0f, 1f, 0.5f);
-            cam1.orthographicSize = horizsize;
-            cam2.orthographicSize = horizsize;
+            // лево и право
+            cam1.rect = new Rect(0f, 0f, 0.5f, 1f);
+            cam2.rect = new Rect(0.5f, 0f, 0.5f, 1f);
         }
 
-        if (vertline != null) vertline.SetActive(!horizontal);
-        if (horizline != null) horizline.SetActive(horizontal);
+        // критично: заставляем камеры пересчитать соотношение сторон под новый Rect
+        cam1.ResetAspect();
+        cam2.ResetAspect();
+
+        // при вертикальном сплите экран узкий — чуть отдаляем камеру, чтобы видеть ямы впереди
+        float size = horizontal ? baseorthosize * 0.85f : baseorthosize * 1.25f;
+        cam1.orthographicSize = size;
+        cam2.orthographicSize = size;
     }
 }

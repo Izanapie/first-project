@@ -10,7 +10,8 @@ public class worm : MonoBehaviour
     public float cooldown = 6f;
 
     [Header("размер и сегменты")]
-    public int segmentcount = 7;           
+    public int segmentcount = 7;
+    public float segmentsize = 1.25f;
     public float segmentspacing = 0.045f;   
     public float flightduration = 1.15f;   
 
@@ -95,8 +96,8 @@ public class worm : MonoBehaviour
 
             float tsize = (segmentcount > 1) ? (float)i / (segmentcount - 1) : 0f;
             float scale = (i == 0) ? 1.45f : Mathf.Lerp(1.25f, 0.6f, tsize);
-            seg.transform.localScale = Vector3.one * scale;
-            radii[i] = scale * 0.48f;
+            seg.transform.localScale = Vector3.one * segmentsize;
+            radii[i] = segmentsize * 0.48f;
 
             Color solid = wormcolor;
             solid.a = 1f;

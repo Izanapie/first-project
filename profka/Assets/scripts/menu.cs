@@ -5,13 +5,15 @@ using TMPro;
 public class menu : MonoBehaviour
 {
     [Header("панели меню")]
-    public GameObject mainpanel;        // главная (Играть / Настройки / Выход)
-    public GameObject setuppanel;       // выбор скинов, раундов и модов
-    public GameObject settingspanel;    // настройки звука и сплитскрина
+    public GameObject mainpanel; // главная (Играть / Настройки / Выход)
+    public GameObject setuppanel; // выбор скинов, раундов и модов
+    public GameObject settingspanel;// настройки звука и сплитскрина
 
     [Header("настройки")]
-    public Slider volumeslider;         // ползунок громкости
-    public TMP_Text splittext;          // текст на кнопке режима камеры
+    public Slider volumeslider;// ползунок громкости
+
+    public Image horizbtnimage;
+    public Image vertbtnimage;
 
     void Start()
     {
@@ -23,7 +25,7 @@ public class menu : MonoBehaviour
             volumeslider.value = AudioListener.volume;
         }
 
-        updatesplittext();
+        updatesplitbuttons();
     }
 
     // --- переключение вкладок ---
@@ -49,27 +51,34 @@ public class menu : MonoBehaviour
         if (settingspanel != null) settingspanel.SetActive(true);
     }
 
-    // --- звук и сплитскрин ---
+    // звук и сплитскрин 
 
     public void setvolume(float vol)
     {
         AudioListener.volume = vol;
     }
 
-    public void togglesplit()
+    public void sethorizontal()        
     {
-        splitscreen.horizontal = !splitscreen.horizontal;
-        updatesplittext();
+        splitscreen.horizontal = true;
+        updatesplitbuttons();
+    }
+    public void setvertical()          
+    {
+        splitscreen.horizontal = false;
+        updatesplitbuttons();
     }
 
-    void updatesplittext()
+    void updatesplitbuttons()           // [*] подсветка активной кнопки и затемнение второй
     {
-        if (splittext != null)
-        {
-            splittext.text = splitscreen.horizontal
-                ? "Экран: Горизонтальный"
-                : "Экран: Вертикальный";
-        }
+        Color active = Color.white;
+        Color inactive = new Color(0.45f, 0.45f, 0.45f, 1f);
+
+        if (horizbtnimage != null)
+            horizbtnimage.color = splitscreen.horizontal ? active : inactive;
+
+        if (vertbtnimage != null)
+            vertbtnimage.color = !splitscreen.horizontal ? active : inactive;
     }
 
     public void quitgame()
