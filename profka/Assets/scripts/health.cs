@@ -18,7 +18,6 @@ public class health : MonoBehaviour
 
     void Start()
     {
-        curhealth = maxhealth;
         curhealth = oneshot ? 1 : maxhealth;
         spawnPosition = transform.position; //  стартовая точка респавна
         moveScript = GetComponent<movement>();
@@ -26,9 +25,9 @@ public class health : MonoBehaviour
         if (sfx == null) sfx = GetComponent<AudioSource>();
     }
 
-    public void setcheckpoint(Vector3 newpos)
+    public void setcheckpoint(Vector3 pos)
     {
-        spawnPosition = newpos; // смена чекпоинта при условиях
+        spawnPosition = pos; // смена чекпоинта при условиях
     }
 
     public void takedamage(int amount)
@@ -39,6 +38,7 @@ public class health : MonoBehaviour
 
         if (curhealth <= 0)
         {
+            dead = true;
             gunscript gun = GetComponentInChildren<gunscript>(); 
             if (gun != null) gun.dropweapon();
             StartCoroutine(DieAndRespawn());
@@ -65,6 +65,7 @@ public class health : MonoBehaviour
 
         // респавно
         transform.position = spawnPosition;
+        rb.position = spawnPosition;
         transform.rotation = Quaternion.identity;
         rb.linearVelocity = Vector2.zero;
         rb.angularVelocity = 0f;
