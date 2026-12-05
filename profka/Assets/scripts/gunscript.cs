@@ -36,6 +36,7 @@ public class gunscript : MonoBehaviour
     [HideInInspector] public float recoilmult = 1f;
 
     [Header("состояние")]
+    public bool onzipline = false;
     public bool hasweapon = false;// есть ли сейчас пушка в руках
 
     // текущие статы по названию понятно что есть что
@@ -80,6 +81,14 @@ public class gunscript : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (armrb == null) return;
+        if (onzipline)
+        {
+            float upangle = 90f + aimangleoffset;
+            float upDiff = Mathf.DeltaAngle(armrb.rotation, upangle);
+            armrb.AddTorque(upDiff * aimtorque * Time.fixedDeltaTime);
+            return;
+        }
         // нет пушки — нет наводки, рука просто болтается
         if (!hasweapon || armrb == null) return; 
 
@@ -110,6 +119,7 @@ public class gunscript : MonoBehaviour
 
     void Shoot() // что происходит во время выстрела
     {
+        onzipline = false;
         curammo--;
 
         for (int i = 0; i < projpershot; i++)
@@ -135,6 +145,14 @@ public class gunscript : MonoBehaviour
         if (curammo <= 0)
         {
             dropweapon();
+        }
+    }
+    public void setzipline(bool active)
+    {
+        onzipline = active;
+        if (armrb != null)
+        {
+            armrb.angularDamping = (active || hasweapon) ? aimdamping : freedamping;
         }
     }
 
