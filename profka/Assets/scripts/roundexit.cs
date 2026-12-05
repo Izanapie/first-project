@@ -4,20 +4,20 @@ using TMPro;
 public class roundexit : MonoBehaviour
 {
     [Header("окно выхода и движение")]
-    public float windowtime = 1.5f;      
-    public Transform exitobject;         
+    public float windowtime = 1.5f;
+    public Transform exitobject;
     public Vector3 moveoffset = new Vector3(0f, 3f, 0f);
-    public float rotateoffset = 0f; // закрытие для люка
-    public bool easein = true; //разгон
+    public float rotateoffset = 0f;
+    public bool easein = true;
 
-    [Header("звук (опционально)")]
+    [Header("звук ")]
     public AudioSource sfx;
     public AudioClip exitsound;
 
-    [Header("экран конца матча (опционально)")]
-    public GameObject gameoverpanel; // панель победителя на Canvas
-    public TMP_Text winnertext; // текст победителя
-    public TMP_Text scoretext; // счёт
+    [Header("UI")]
+    public TMP_Text scoretext;
+    public TMP_Text winnertext;
+    public GameObject gameoverpanel;
 
     private bool triggered = false;
     private bool roundended = false;
@@ -28,10 +28,17 @@ public class roundexit : MonoBehaviour
     private Vector3 startpos;
     private Vector3 endpos;
     private Quaternion startrot;
-    private Quaternion endrot;  
+    private Quaternion endrot;
 
     void Start()
     {
+        foreach (TMP_Text t in FindObjectsByType<TMP_Text>(FindObjectsInactive.Include))
+        {
+            if (scoretext == null && t.gameObject.name == "ScoreText") scoretext = t;
+            if (winnertext == null && t.gameObject.name == "WinnerText") winnertext = t;
+        }
+
+        if (winnertext != null) winnertext.gameObject.SetActive(false);
         if (gameoverpanel != null) gameoverpanel.SetActive(false);
 
         if (exitobject != null)
@@ -49,14 +56,13 @@ public class roundexit : MonoBehaviour
     {
         if (roundended) return;
 
-        // определяем, какой именно игрок залетел, через скрипт movement
         movement m = collision.GetComponentInParent<movement>();
         if (m == null) return;
 
         if (m.player1 && !p1in)
         {
             p1in = true;
-            m.gameObject.SetActive(false); // "запрыгнул" внутрь
+            m.gameObject.SetActive(false);
         }
         else if (!m.player1 && !p2in)
         {
@@ -68,11 +74,12 @@ public class roundexit : MonoBehaviour
             return;
         }
 
-        // первый заход — запускаем окно и звук
+        // Первый зашёл в финиш запускаем таймер и рисуем ПОБЕДА на его половине экрана
         if (!triggered)
         {
             triggered = true;
             timer = windowtime;
+            showvictory(m.player1 ? 1 : 2, "ПОБЕДА!");
 
             if (sfx != null && exitsound != null)
             {
@@ -80,10 +87,11 @@ public class roundexit : MonoBehaviour
             }
         }
 
-        // если успели оба о докручиваем закрытие
-        if (p1in && p2in && timer > 0.4f)
+        // Если второй тоже успел запрыгнуть — пишем по центру и ускоряем отлёт
+        if (p1in && p2in)
         {
-            timer = 0.4f;
+            showvictory(3, "ОБА УСПЕЛИ!");
+            if (timer > 0.4f) timer = 0.4f;
         }
     }
 
@@ -94,13 +102,12 @@ public class roundexit : MonoBehaviour
         float speed = (p1in && p2in) ? 2.5f : 1f;
         timer -= Time.deltaTime * speed;
 
-        // двигаем фуру/вертолёт/люк пока идёт окно
         if (exitobject != null && windowtime > 0f)
         {
             float progress = 1f - Mathf.Clamp01(timer / windowtime);
             float t = easein ? progress * progress : progress;
-            exitobject.position = Vector3.Lerp(startpos, endpos, t); 
-            exitobject.rotation = Quaternion.Lerp(startrot, endrot, t); 
+            exitobject.position = Vector3.Lerp(startpos, endpos, t);
+            exitobject.rotation = Quaternion.Lerp(startrot, endrot, t);
         }
 
         if (timer <= 0f)
@@ -114,6 +121,7 @@ public class roundexit : MonoBehaviour
         roundended = true;
         gamemanager.addpoints(p1in, p2in);
         updatescoreui();
+
         if (p1in && !p2in) gamemanager.lastloser = 2;
         else if (p2in && !p1in) gamemanager.lastloser = 1;
         else gamemanager.lastloser = 0;
@@ -122,31 +130,51 @@ public class roundexit : MonoBehaviour
 
         if (win == 0)
         {
-            // матч ещё идёт через секунду грузим следующую карту
             Invoke("nextround", 1f);
         }
         else
         {
-            // кто-то набрал нужное число очков
+            showvictory(win, win == 3 ? "НИЧЬЯ!" : "ПОБЕДА В МАТЧЕ!");
+
             if (gameoverpanel != null)
             {
                 gameoverpanel.SetActive(true);
             }
-
-            if (winnertext != null)
+            else
             {
-                if (win == 1) winnertext.text = "Победил Игрок 1!";
-                else if (win == 2) winnertext.text = "Победил Игрок 2!";
-                else winnertext.text = "Ничья!";
-            }
-            else if (gameoverpanel == null)
-            {
-              
                 gamemanager.p1score = 0;
                 gamemanager.p2score = 0;
-                Invoke("nextround", 2f);
+                Invoke("nextround", 2.5f);
             }
         }
+    }
+
+    // Ставит надпись точечным якорем ровно в середину половины экрана победителя
+    void showvictory(int player, string label)
+    {
+        if (winnertext == null) return;
+
+        RectTransform rt = winnertext.rectTransform;
+        Vector2 centeranchor = new Vector2(0.5f, 0.5f);
+
+        if (player == 1)
+        {
+            // Игрок 1: верх экрана (если горизонтальный сплит) или левая половина (если вертикальный)
+            centeranchor = splitscreen.horizontal ? new Vector2(0.5f, 0.75f) : new Vector2(0.25f, 0.5f);
+        }
+        else if (player == 2)
+        {
+            // Игрок 2: низ экрана (если горизонтальный сплит) или правая половина (если вертикальный)
+            centeranchor = splitscreen.horizontal ? new Vector2(0.5f, 0.25f) : new Vector2(0.75f, 0.5f);
+        }
+
+        rt.anchorMin = centeranchor;
+        rt.anchorMax = centeranchor;
+        rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.anchoredPosition = Vector2.zero;
+
+        winnertext.text = label;
+        winnertext.gameObject.SetActive(true);
     }
 
     void nextround()
@@ -158,7 +186,7 @@ public class roundexit : MonoBehaviour
     {
         if (scoretext != null)
         {
-            scoretext.text = gamemanager.p1score + " : " + gamemanager.p2score;
+            scoretext.text = "Игрок 1: " + gamemanager.p1score + "  Игрок 2: " + gamemanager.p2score;
         }
     }
 }

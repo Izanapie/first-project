@@ -979,6 +979,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::gamemanager
   mapnames:
   - map1
+  - map2
+  - map3
+  - map4
   menuscene: MainMenu
 --- !u!1 &165558907
 GameObject:
@@ -4591,7 +4594,8 @@ MonoBehaviour:
   setuppanel: {fileID: 165558907}
   settingspanel: {fileID: 388680799}
   volumeslider: {fileID: 0}
-  splittext: {fileID: 0}
+  horizbtnimage: {fileID: 0}
+  vertbtnimage: {fileID: 0}
 --- !u!114 &1728334253
 MonoBehaviour:
   m_ObjectHideFlags: 0

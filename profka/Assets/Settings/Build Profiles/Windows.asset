@@ -28,6 +28,15 @@ MonoBehaviour:
   - m_enabled: 1
     m_path: Assets/Scenes/map1.unity
     m_guid: 56fff405cf3d7874eb2b9cbef6392c4b
+  - m_enabled: 1
+    m_path: Assets/Scenes/map2.unity
+    m_guid: 367879669616bd547b156a91e89f5e65
+  - m_enabled: 1
+    m_path: Assets/Scenes/map3.unity
+    m_guid: 5199620542fb7954699ecffae4655e1c
+  - m_enabled: 1
+    m_path: Assets/Scenes/map4.unity
+    m_guid: 29bca00fc6bafef4ab59e71cdb9c89b2
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
