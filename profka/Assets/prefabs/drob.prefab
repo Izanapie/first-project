@@ -109,9 +109,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   speed: 25
-  damage: 15
+  damage: 20
   lifetime: 0.75
   knockback: 5
+  spin: 0
   owner: {fileID: 0}
 --- !u!50 &3000411539760385226
 Rigidbody2D:

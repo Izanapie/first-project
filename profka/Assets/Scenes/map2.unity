@@ -3519,6 +3519,62 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3463445482722058211, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+      propertyPath: baseorthosize
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3793364480936183225, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+      propertyPath: weapons.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3793364480936183225, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+      propertyPath: weapons.Array.data[6].recoil
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3793364480936183225, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+      propertyPath: weapons.Array.data[6].maxammo
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3793364480936183225, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+      propertyPath: weapons.Array.data[6].gunsprite
+      value: 
+      objectReference: {fileID: 761100573506273824, guid: 4245f9f19eac239418539785c644b710, type: 3}
+    - target: {fileID: 3793364480936183225, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+      propertyPath: weapons.Array.data[6].weaponname
+      value: knife
+      objectReference: {fileID: 0}
+    - target: {fileID: 3793364480936183225, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+      propertyPath: weapons.Array.data[6].projpershot
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3793364480936183225, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+      propertyPath: weapons.Array.data[6].spreadangle
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3793364480936183225, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+      propertyPath: weapons.Array.data[6].firecooldown
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3793364480936183225, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+      propertyPath: weapons.Array.data[6].projectileprefab
+      value: 
+      objectReference: {fileID: 3568713675693504109, guid: ecc8f2f1d2522094faa54f5b558ad652, type: 3}
+    - target: {fileID: 5710776472820621001, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+      propertyPath: m_Size.x
+      value: 0.29269755
+      objectReference: {fileID: 0}
+    - target: {fileID: 5710776472820621001, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+      propertyPath: m_Size.y
+      value: 0.28024483
+      objectReference: {fileID: 0}
+    - target: {fileID: 5710776472820621001, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.019924067
+      objectReference: {fileID: 0}
+    - target: {fileID: 5710776472820621001, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.006226301
+      objectReference: {fileID: 0}
     - target: {fileID: 5830160556170484856, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 24.64471
@@ -3559,9 +3615,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6229491130094497607, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6229491130094497607, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 7787592752514165895, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
       propertyPath: m_Name
-      value: chetamenyal
+      value: daibogposledniiprefab
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
