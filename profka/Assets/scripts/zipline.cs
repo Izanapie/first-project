@@ -24,6 +24,7 @@ public class zipline : MonoBehaviour
         health h = m.GetComponent<health>();
         Rigidbody2D rb = m.rb;
         float oldgrav = rb.gravityScale;
+        bool oldfreeze = rb.freezeRotation;
 
         // вычисляем точку на тросе, где игрок запрыгнул
         Vector2 line = endpoint.position - startpoint.position;
@@ -34,6 +35,9 @@ public class zipline : MonoBehaviour
         m.enabled = false;
         rb.gravityScale = 0f;
         rb.linearVelocity = Vector2.zero;
+        rb.angularVelocity = 0f;     
+        rb.freezeRotation = true;   
+        rb.MoveRotation(0f);
         m.transform.rotation = Quaternion.identity;
         if (gun != null) gun.setzipline(true);
 
@@ -45,12 +49,15 @@ public class zipline : MonoBehaviour
             t += (speed / dist) * Time.fixedDeltaTime;
             Vector3 pos = Vector3.Lerp(startpoint.position, endpoint.position, t) + Vector3.down * hangoffset;
             rb.MovePosition(pos);
+            rb.MoveRotation(0f);
 
             yield return new WaitForFixedUpdate();
         }
 
         // возвращаем физику и управление
         rb.gravityScale = oldgrav;
+        rb.freezeRotation = oldfreeze;
+        rb.angularVelocity = 0f;
         if (gun != null) gun.setzipline(false);
         if (h == null || !h.dead) m.enabled = true;
 

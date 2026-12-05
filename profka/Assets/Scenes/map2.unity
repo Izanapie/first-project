@@ -119,214 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &1529658
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1529662}
-  - component: {fileID: 1529661}
-  - component: {fileID: 1529660}
-  - component: {fileID: 1529659}
-  m_Layer: 0
-  m_Name: WeaponSpawner (2)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1529659
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1529658}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: acd76af3be8eacf43aba3df0552dcbc3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::weaponspawner
-  weapons:
-  - weaponname: pistol
-    gunsprite: {fileID: -4854829337826818713, guid: 158b9553cb8eceb43b1dc3bad16d16ae, type: 3}
-    firepointpos: {x: 0.09, y: 0}
-    projectileprefab: {fileID: 1656622284205146595, guid: 4fba79cee83179f4eb96a2f5365c3f2c, type: 3}
-    maxammo: 6
-    projpershot: 1
-    spreadangle: 5
-    firecooldown: 0.5
-    recoil: 1
-  - weaponname: sniper
-    gunsprite: {fileID: -7627819191866995224, guid: f8e4e59c052c9df438b4d50604b3c09b, type: 3}
-    firepointpos: {x: 0.35, y: 0}
-    projectileprefab: {fileID: 1656622284205146595, guid: d1e2c23b21b926745893b7039e11f410, type: 3}
-    maxammo: 2
-    projpershot: 1
-    spreadangle: 2
-    firecooldown: 2
-    recoil: 5
-  - weaponname: shotgun
-    gunsprite: {fileID: 1275589539659018210, guid: c2de70e3661aea54bbb60076859a7440, type: 3}
-    firepointpos: {x: 0.2, y: 0}
-    projectileprefab: {fileID: 1656622284205146595, guid: c60aa6a7bf1657c42b86cd10af9e4ade, type: 3}
-    maxammo: 2
-    projpershot: 5
-    spreadangle: 15
-    firecooldown: 2
-    recoil: 5
-  - weaponname: bulbagun
-    gunsprite: {fileID: -4950765916291226686, guid: 3982b4fd0dcd70e4b82c9a3c9fb46652, type: 3}
-    firepointpos: {x: 0.2, y: 0}
-    projectileprefab: {fileID: 1656622284205146595, guid: eb0057849a0ff5a47ad676df789ff89b, type: 3}
-    maxammo: 2
-    projpershot: 1
-    spreadangle: 10
-    firecooldown: 2
-    recoil: 5
-  - weaponname: brick
-    gunsprite: {fileID: -1572391234087474867, guid: f0df5929bd8f44a41aa35f34daefa15e, type: 3}
-    firepointpos: {x: 0, y: 0}
-    projectileprefab: {fileID: 1656622284205146595, guid: 40bf7b5527c013447ad25a5bab9d7274, type: 3}
-    maxammo: 1
-    projpershot: 1
-    spreadangle: 10
-    firecooldown: 2
-    recoil: 5
-  - weaponname: smg
-    gunsprite: {fileID: 7591463974754732465, guid: ea44c72f50faf9343876436499f7a320, type: 3}
-    firepointpos: {x: 0, y: 0}
-    projectileprefab: {fileID: 1656622284205146595, guid: 676fa5aa9bb2f6242b5958740e3b43d6, type: 3}
-    maxammo: 10
-    projpershot: 1
-    spreadangle: 10
-    firecooldown: 0.1
-    recoil: 1
-  respawntime: 5
---- !u!61 &1529660
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1529658}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
-  m_EdgeRadius: 0
---- !u!212 &1529661
-SpriteRenderer:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1529658}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
-  m_SpriteSortPoint: 0
-  m_BlendShapeWeights: []
---- !u!4 &1529662
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1529658}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 180, y: -26.3, z: 10}
-  m_LocalScale: {x: 4, y: 4, z: 1.1768}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &76758981
 GameObject:
   m_ObjectHideFlags: 0
@@ -1344,214 +1136,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!1 &871475020
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 871475024}
-  - component: {fileID: 871475023}
-  - component: {fileID: 871475022}
-  - component: {fileID: 871475021}
-  m_Layer: 0
-  m_Name: WeaponSpawner
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &871475021
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 871475020}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: acd76af3be8eacf43aba3df0552dcbc3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::weaponspawner
-  weapons:
-  - weaponname: pistol
-    gunsprite: {fileID: -4854829337826818713, guid: 158b9553cb8eceb43b1dc3bad16d16ae, type: 3}
-    firepointpos: {x: 0.09, y: 0}
-    projectileprefab: {fileID: 1656622284205146595, guid: 4fba79cee83179f4eb96a2f5365c3f2c, type: 3}
-    maxammo: 6
-    projpershot: 1
-    spreadangle: 5
-    firecooldown: 0.5
-    recoil: 1
-  - weaponname: sniper
-    gunsprite: {fileID: -7627819191866995224, guid: f8e4e59c052c9df438b4d50604b3c09b, type: 3}
-    firepointpos: {x: 0.35, y: 0}
-    projectileprefab: {fileID: 1656622284205146595, guid: d1e2c23b21b926745893b7039e11f410, type: 3}
-    maxammo: 2
-    projpershot: 1
-    spreadangle: 2
-    firecooldown: 2
-    recoil: 5
-  - weaponname: shotgun
-    gunsprite: {fileID: 1275589539659018210, guid: c2de70e3661aea54bbb60076859a7440, type: 3}
-    firepointpos: {x: 0.2, y: 0}
-    projectileprefab: {fileID: 1656622284205146595, guid: c60aa6a7bf1657c42b86cd10af9e4ade, type: 3}
-    maxammo: 2
-    projpershot: 5
-    spreadangle: 15
-    firecooldown: 2
-    recoil: 5
-  - weaponname: bulbagun
-    gunsprite: {fileID: -4950765916291226686, guid: 3982b4fd0dcd70e4b82c9a3c9fb46652, type: 3}
-    firepointpos: {x: 0.2, y: 0}
-    projectileprefab: {fileID: 1656622284205146595, guid: eb0057849a0ff5a47ad676df789ff89b, type: 3}
-    maxammo: 2
-    projpershot: 1
-    spreadangle: 10
-    firecooldown: 2
-    recoil: 5
-  - weaponname: brick
-    gunsprite: {fileID: -1572391234087474867, guid: f0df5929bd8f44a41aa35f34daefa15e, type: 3}
-    firepointpos: {x: 0, y: 0}
-    projectileprefab: {fileID: 1656622284205146595, guid: 40bf7b5527c013447ad25a5bab9d7274, type: 3}
-    maxammo: 1
-    projpershot: 1
-    spreadangle: 10
-    firecooldown: 2
-    recoil: 5
-  - weaponname: smg
-    gunsprite: {fileID: 7591463974754732465, guid: ea44c72f50faf9343876436499f7a320, type: 3}
-    firepointpos: {x: 0, y: 0}
-    projectileprefab: {fileID: 1656622284205146595, guid: 676fa5aa9bb2f6242b5958740e3b43d6, type: 3}
-    maxammo: 10
-    projpershot: 1
-    spreadangle: 10
-    firecooldown: 0.1
-    recoil: 1
-  respawntime: 5
---- !u!61 &871475022
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 871475020}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
-  m_EdgeRadius: 0
---- !u!212 &871475023
-SpriteRenderer:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 871475020}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
-  m_SpriteSortPoint: 0
-  m_BlendShapeWeights: []
---- !u!4 &871475024
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 871475020}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 126.17, y: -8.51, z: 10}
-  m_LocalScale: {x: 5, y: 5, z: 1.1768}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &882530101
 GameObject:
   m_ObjectHideFlags: 0
@@ -2207,6 +1791,223 @@ PolygonCollider2D:
       - {x: 0.7199999, y: 0.97999996}
       - {x: 0.7199999, y: 1.66}
   m_UseDelaunayMesh: 1
+--- !u!1 &1118241187
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1118241191}
+  - component: {fileID: 1118241190}
+  - component: {fileID: 1118241189}
+  - component: {fileID: 1118241188}
+  m_Layer: 0
+  m_Name: WeaponSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1118241188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1118241187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acd76af3be8eacf43aba3df0552dcbc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::weaponspawner
+  weapons:
+  - weaponname: pistol
+    gunsprite: {fileID: -4854829337826818713, guid: 158b9553cb8eceb43b1dc3bad16d16ae, type: 3}
+    firepointpos: {x: 0.09, y: 0}
+    projectileprefab: {fileID: 1656622284205146595, guid: 4fba79cee83179f4eb96a2f5365c3f2c, type: 3}
+    maxammo: 6
+    projpershot: 1
+    spreadangle: 5
+    firecooldown: 0.5
+    recoil: 1
+  - weaponname: sniper
+    gunsprite: {fileID: -7627819191866995224, guid: f8e4e59c052c9df438b4d50604b3c09b, type: 3}
+    firepointpos: {x: 0.35, y: 0}
+    projectileprefab: {fileID: 1656622284205146595, guid: d1e2c23b21b926745893b7039e11f410, type: 3}
+    maxammo: 2
+    projpershot: 1
+    spreadangle: 2
+    firecooldown: 2
+    recoil: 5
+  - weaponname: shotgun
+    gunsprite: {fileID: 1275589539659018210, guid: c2de70e3661aea54bbb60076859a7440, type: 3}
+    firepointpos: {x: 0.2, y: 0}
+    projectileprefab: {fileID: 1656622284205146595, guid: c60aa6a7bf1657c42b86cd10af9e4ade, type: 3}
+    maxammo: 2
+    projpershot: 5
+    spreadangle: 15
+    firecooldown: 2
+    recoil: 5
+  - weaponname: bulbagun
+    gunsprite: {fileID: -4950765916291226686, guid: 3982b4fd0dcd70e4b82c9a3c9fb46652, type: 3}
+    firepointpos: {x: 0.2, y: 0}
+    projectileprefab: {fileID: 1656622284205146595, guid: eb0057849a0ff5a47ad676df789ff89b, type: 3}
+    maxammo: 2
+    projpershot: 1
+    spreadangle: 10
+    firecooldown: 2
+    recoil: 5
+  - weaponname: brick
+    gunsprite: {fileID: -1572391234087474867, guid: f0df5929bd8f44a41aa35f34daefa15e, type: 3}
+    firepointpos: {x: 0, y: 0}
+    projectileprefab: {fileID: 1656622284205146595, guid: 40bf7b5527c013447ad25a5bab9d7274, type: 3}
+    maxammo: 1
+    projpershot: 1
+    spreadangle: 10
+    firecooldown: 2
+    recoil: 5
+  - weaponname: smg
+    gunsprite: {fileID: 7591463974754732465, guid: ea44c72f50faf9343876436499f7a320, type: 3}
+    firepointpos: {x: 0, y: 0}
+    projectileprefab: {fileID: 1656622284205146595, guid: 676fa5aa9bb2f6242b5958740e3b43d6, type: 3}
+    maxammo: 10
+    projpershot: 1
+    spreadangle: 10
+    firecooldown: 0.1
+    recoil: 1
+  - weaponname: knife
+    gunsprite: {fileID: 761100573506273824, guid: 4245f9f19eac239418539785c644b710, type: 3}
+    firepointpos: {x: 0, y: 0}
+    projectileprefab: {fileID: 3568713675693504109, guid: ecc8f2f1d2522094faa54f5b558ad652, type: 3}
+    maxammo: 2
+    projpershot: 1
+    spreadangle: 10
+    firecooldown: 0.7
+    recoil: 1
+  respawntime: 5
+--- !u!61 &1118241189
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1118241187}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.019924067, y: -0.006226301}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.29269755, y: 0.28024483}
+  m_EdgeRadius: 0
+--- !u!212 &1118241190
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1118241187}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 0
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
+--- !u!4 &1118241191
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1118241187}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 131.8, y: -27.2, z: 10}
+  m_LocalScale: {x: 10, y: 10, z: 1.1768}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1149432283
 GameObject:
   m_ObjectHideFlags: 0
@@ -2346,6 +2147,440 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!1 &1169847163
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1169847167}
+  - component: {fileID: 1169847166}
+  - component: {fileID: 1169847165}
+  - component: {fileID: 1169847164}
+  m_Layer: 0
+  m_Name: WeaponSpawner (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1169847164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1169847163}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acd76af3be8eacf43aba3df0552dcbc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::weaponspawner
+  weapons:
+  - weaponname: pistol
+    gunsprite: {fileID: -4854829337826818713, guid: 158b9553cb8eceb43b1dc3bad16d16ae, type: 3}
+    firepointpos: {x: 0.09, y: 0}
+    projectileprefab: {fileID: 1656622284205146595, guid: 4fba79cee83179f4eb96a2f5365c3f2c, type: 3}
+    maxammo: 6
+    projpershot: 1
+    spreadangle: 5
+    firecooldown: 0.5
+    recoil: 1
+  - weaponname: sniper
+    gunsprite: {fileID: -7627819191866995224, guid: f8e4e59c052c9df438b4d50604b3c09b, type: 3}
+    firepointpos: {x: 0.35, y: 0}
+    projectileprefab: {fileID: 1656622284205146595, guid: d1e2c23b21b926745893b7039e11f410, type: 3}
+    maxammo: 2
+    projpershot: 1
+    spreadangle: 2
+    firecooldown: 2
+    recoil: 5
+  - weaponname: shotgun
+    gunsprite: {fileID: 1275589539659018210, guid: c2de70e3661aea54bbb60076859a7440, type: 3}
+    firepointpos: {x: 0.2, y: 0}
+    projectileprefab: {fileID: 1656622284205146595, guid: c60aa6a7bf1657c42b86cd10af9e4ade, type: 3}
+    maxammo: 2
+    projpershot: 5
+    spreadangle: 15
+    firecooldown: 2
+    recoil: 5
+  - weaponname: bulbagun
+    gunsprite: {fileID: -4950765916291226686, guid: 3982b4fd0dcd70e4b82c9a3c9fb46652, type: 3}
+    firepointpos: {x: 0.2, y: 0}
+    projectileprefab: {fileID: 1656622284205146595, guid: eb0057849a0ff5a47ad676df789ff89b, type: 3}
+    maxammo: 2
+    projpershot: 1
+    spreadangle: 10
+    firecooldown: 2
+    recoil: 5
+  - weaponname: brick
+    gunsprite: {fileID: -1572391234087474867, guid: f0df5929bd8f44a41aa35f34daefa15e, type: 3}
+    firepointpos: {x: 0, y: 0}
+    projectileprefab: {fileID: 1656622284205146595, guid: 40bf7b5527c013447ad25a5bab9d7274, type: 3}
+    maxammo: 1
+    projpershot: 1
+    spreadangle: 10
+    firecooldown: 2
+    recoil: 5
+  - weaponname: smg
+    gunsprite: {fileID: 7591463974754732465, guid: ea44c72f50faf9343876436499f7a320, type: 3}
+    firepointpos: {x: 0, y: 0}
+    projectileprefab: {fileID: 1656622284205146595, guid: 676fa5aa9bb2f6242b5958740e3b43d6, type: 3}
+    maxammo: 10
+    projpershot: 1
+    spreadangle: 10
+    firecooldown: 0.1
+    recoil: 1
+  - weaponname: knife
+    gunsprite: {fileID: 761100573506273824, guid: 4245f9f19eac239418539785c644b710, type: 3}
+    firepointpos: {x: 0, y: 0}
+    projectileprefab: {fileID: 3568713675693504109, guid: ecc8f2f1d2522094faa54f5b558ad652, type: 3}
+    maxammo: 2
+    projpershot: 1
+    spreadangle: 10
+    firecooldown: 0.7
+    recoil: 1
+  respawntime: 5
+--- !u!61 &1169847165
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1169847163}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.019924067, y: -0.006226301}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.29269755, y: 0.28024483}
+  m_EdgeRadius: 0
+--- !u!212 &1169847166
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1169847163}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 0
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
+--- !u!4 &1169847167
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1169847163}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 187.9, y: -24.8, z: 10}
+  m_LocalScale: {x: 10, y: 10, z: 1.1768}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1419051995
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1419051999}
+  - component: {fileID: 1419051998}
+  - component: {fileID: 1419051997}
+  - component: {fileID: 1419051996}
+  m_Layer: 0
+  m_Name: WeaponSpawner (3)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1419051996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1419051995}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acd76af3be8eacf43aba3df0552dcbc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::weaponspawner
+  weapons:
+  - weaponname: pistol
+    gunsprite: {fileID: -4854829337826818713, guid: 158b9553cb8eceb43b1dc3bad16d16ae, type: 3}
+    firepointpos: {x: 0.09, y: 0}
+    projectileprefab: {fileID: 1656622284205146595, guid: 4fba79cee83179f4eb96a2f5365c3f2c, type: 3}
+    maxammo: 6
+    projpershot: 1
+    spreadangle: 5
+    firecooldown: 0.5
+    recoil: 1
+  - weaponname: sniper
+    gunsprite: {fileID: -7627819191866995224, guid: f8e4e59c052c9df438b4d50604b3c09b, type: 3}
+    firepointpos: {x: 0.35, y: 0}
+    projectileprefab: {fileID: 1656622284205146595, guid: d1e2c23b21b926745893b7039e11f410, type: 3}
+    maxammo: 2
+    projpershot: 1
+    spreadangle: 2
+    firecooldown: 2
+    recoil: 5
+  - weaponname: shotgun
+    gunsprite: {fileID: 1275589539659018210, guid: c2de70e3661aea54bbb60076859a7440, type: 3}
+    firepointpos: {x: 0.2, y: 0}
+    projectileprefab: {fileID: 1656622284205146595, guid: c60aa6a7bf1657c42b86cd10af9e4ade, type: 3}
+    maxammo: 2
+    projpershot: 5
+    spreadangle: 15
+    firecooldown: 2
+    recoil: 5
+  - weaponname: bulbagun
+    gunsprite: {fileID: -4950765916291226686, guid: 3982b4fd0dcd70e4b82c9a3c9fb46652, type: 3}
+    firepointpos: {x: 0.2, y: 0}
+    projectileprefab: {fileID: 1656622284205146595, guid: eb0057849a0ff5a47ad676df789ff89b, type: 3}
+    maxammo: 2
+    projpershot: 1
+    spreadangle: 10
+    firecooldown: 2
+    recoil: 5
+  - weaponname: brick
+    gunsprite: {fileID: -1572391234087474867, guid: f0df5929bd8f44a41aa35f34daefa15e, type: 3}
+    firepointpos: {x: 0, y: 0}
+    projectileprefab: {fileID: 1656622284205146595, guid: 40bf7b5527c013447ad25a5bab9d7274, type: 3}
+    maxammo: 1
+    projpershot: 1
+    spreadangle: 10
+    firecooldown: 2
+    recoil: 5
+  - weaponname: smg
+    gunsprite: {fileID: 7591463974754732465, guid: ea44c72f50faf9343876436499f7a320, type: 3}
+    firepointpos: {x: 0, y: 0}
+    projectileprefab: {fileID: 1656622284205146595, guid: 676fa5aa9bb2f6242b5958740e3b43d6, type: 3}
+    maxammo: 10
+    projpershot: 1
+    spreadangle: 10
+    firecooldown: 0.1
+    recoil: 1
+  - weaponname: knife
+    gunsprite: {fileID: 761100573506273824, guid: 4245f9f19eac239418539785c644b710, type: 3}
+    firepointpos: {x: 0, y: 0}
+    projectileprefab: {fileID: 3568713675693504109, guid: ecc8f2f1d2522094faa54f5b558ad652, type: 3}
+    maxammo: 2
+    projpershot: 1
+    spreadangle: 10
+    firecooldown: 0.7
+    recoil: 1
+  respawntime: 5
+--- !u!61 &1419051997
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1419051995}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.019924067, y: -0.006226301}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.29269755, y: 0.28024483}
+  m_EdgeRadius: 0
+--- !u!212 &1419051998
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1419051995}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 0
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
+--- !u!4 &1419051999
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1419051995}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 93.8, y: -7.6, z: 10}
+  m_LocalScale: {x: 10, y: 10, z: 1.1768}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1436275763
 GameObject:
   m_ObjectHideFlags: 0
@@ -2438,245 +2673,6 @@ Transform:
   m_Children:
   - {fileID: 553169176}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1464895850
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1464895854}
-  - component: {fileID: 1464895853}
-  - component: {fileID: 1464895852}
-  - component: {fileID: 1464895851}
-  m_Layer: 0
-  m_Name: WeaponSpawner (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1464895851
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1464895850}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: acd76af3be8eacf43aba3df0552dcbc3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::weaponspawner
-  weapons:
-  - weaponname: pistol
-    gunsprite: {fileID: -4854829337826818713, guid: 158b9553cb8eceb43b1dc3bad16d16ae, type: 3}
-    firepointpos: {x: 0.09, y: 0}
-    projectileprefab: {fileID: 1656622284205146595, guid: 4fba79cee83179f4eb96a2f5365c3f2c, type: 3}
-    maxammo: 6
-    projpershot: 1
-    spreadangle: 5
-    firecooldown: 0.5
-    recoil: 1
-  - weaponname: sniper
-    gunsprite: {fileID: -7627819191866995224, guid: f8e4e59c052c9df438b4d50604b3c09b, type: 3}
-    firepointpos: {x: 0.35, y: 0}
-    projectileprefab: {fileID: 1656622284205146595, guid: d1e2c23b21b926745893b7039e11f410, type: 3}
-    maxammo: 2
-    projpershot: 1
-    spreadangle: 2
-    firecooldown: 2
-    recoil: 5
-  - weaponname: shotgun
-    gunsprite: {fileID: 1275589539659018210, guid: c2de70e3661aea54bbb60076859a7440, type: 3}
-    firepointpos: {x: 0.2, y: 0}
-    projectileprefab: {fileID: 1656622284205146595, guid: c60aa6a7bf1657c42b86cd10af9e4ade, type: 3}
-    maxammo: 2
-    projpershot: 5
-    spreadangle: 15
-    firecooldown: 2
-    recoil: 5
-  - weaponname: bulbagun
-    gunsprite: {fileID: -4950765916291226686, guid: 3982b4fd0dcd70e4b82c9a3c9fb46652, type: 3}
-    firepointpos: {x: 0.2, y: 0}
-    projectileprefab: {fileID: 1656622284205146595, guid: eb0057849a0ff5a47ad676df789ff89b, type: 3}
-    maxammo: 2
-    projpershot: 1
-    spreadangle: 10
-    firecooldown: 2
-    recoil: 5
-  - weaponname: brick
-    gunsprite: {fileID: -1572391234087474867, guid: f0df5929bd8f44a41aa35f34daefa15e, type: 3}
-    firepointpos: {x: 0, y: 0}
-    projectileprefab: {fileID: 1656622284205146595, guid: 40bf7b5527c013447ad25a5bab9d7274, type: 3}
-    maxammo: 1
-    projpershot: 1
-    spreadangle: 10
-    firecooldown: 2
-    recoil: 5
-  - weaponname: smg
-    gunsprite: {fileID: 7591463974754732465, guid: ea44c72f50faf9343876436499f7a320, type: 3}
-    firepointpos: {x: 0, y: 0}
-    projectileprefab: {fileID: 1656622284205146595, guid: 676fa5aa9bb2f6242b5958740e3b43d6, type: 3}
-    maxammo: 10
-    projpershot: 1
-    spreadangle: 10
-    firecooldown: 0.1
-    recoil: 1
-  respawntime: 5
---- !u!61 &1464895852
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1464895850}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
-  m_EdgeRadius: 0
---- !u!212 &1464895853
-SpriteRenderer:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1464895850}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
-  m_SpriteSortPoint: 0
-  m_BlendShapeWeights: []
---- !u!4 &1464895854
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1464895850}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 132, y: -27.6, z: 10}
-  m_LocalScale: {x: 4, y: 4, z: 1.1768}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1480966686
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1480966687}
-  m_Layer: 1
-  m_Name: GameObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1480966687
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1480966686}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.41, y: -34.01, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1928751823}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1496946986
 GameObject:
@@ -3142,99 +3138,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1928751820
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1928751823}
-  - component: {fileID: 1928751822}
-  - component: {fileID: 1928751821}
-  m_Layer: 1
-  m_Name: checkpoint
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!61 &1928751821
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1928751820}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -21.447578}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 2, y: 29.711533}
-  m_EdgeRadius: 0
---- !u!114 &1928751822
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1928751820}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fa75ee60808f9a1458b3d0275390ef0c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::checkpoint
-  spawnpoint: {fileID: 1480966687}
---- !u!4 &1928751823
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1928751820}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 126.6, y: 24.8, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1480966687}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1967168005
 GameObject:
   m_ObjectHideFlags: 0
@@ -3511,7 +3414,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1750682691209831794
+--- !u!1001 &5562815817452661295
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -3519,130 +3422,62 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 3463445482722058211, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
-      propertyPath: baseorthosize
-      value: 10
+    - target: {fileID: 788326879372708131, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
+      propertyPath: m_Name
+      value: daibogposledniiprefab
       objectReference: {fileID: 0}
-    - target: {fileID: 3793364480936183225, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
-      propertyPath: weapons.Array.size
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 3793364480936183225, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
-      propertyPath: weapons.Array.data[6].recoil
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3793364480936183225, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
-      propertyPath: weapons.Array.data[6].maxammo
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3793364480936183225, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
-      propertyPath: weapons.Array.data[6].gunsprite
-      value: 
-      objectReference: {fileID: 761100573506273824, guid: 4245f9f19eac239418539785c644b710, type: 3}
-    - target: {fileID: 3793364480936183225, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
-      propertyPath: weapons.Array.data[6].weaponname
-      value: knife
-      objectReference: {fileID: 0}
-    - target: {fileID: 3793364480936183225, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
-      propertyPath: weapons.Array.data[6].projpershot
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3793364480936183225, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
-      propertyPath: weapons.Array.data[6].spreadangle
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 3793364480936183225, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
-      propertyPath: weapons.Array.data[6].firecooldown
-      value: 0.7
-      objectReference: {fileID: 0}
-    - target: {fileID: 3793364480936183225, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
-      propertyPath: weapons.Array.data[6].projectileprefab
-      value: 
-      objectReference: {fileID: 3568713675693504109, guid: ecc8f2f1d2522094faa54f5b558ad652, type: 3}
-    - target: {fileID: 5710776472820621001, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
-      propertyPath: m_Size.x
-      value: 0.29269755
-      objectReference: {fileID: 0}
-    - target: {fileID: 5710776472820621001, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
-      propertyPath: m_Size.y
-      value: 0.28024483
-      objectReference: {fileID: 0}
-    - target: {fileID: 5710776472820621001, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
-      propertyPath: m_Offset.x
-      value: -0.019924067
-      objectReference: {fileID: 0}
-    - target: {fileID: 5710776472820621001, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
-      propertyPath: m_Offset.y
-      value: -0.006226301
-      objectReference: {fileID: 0}
-    - target: {fileID: 5830160556170484856, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+    - target: {fileID: 7943679947457376489, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 24.64471
       objectReference: {fileID: 0}
-    - target: {fileID: 5830160556170484856, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+    - target: {fileID: 7943679947457376489, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
       propertyPath: m_LocalPosition.y
       value: -2.65637
       objectReference: {fileID: 0}
-    - target: {fileID: 5830160556170484856, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+    - target: {fileID: 7943679947457376489, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5830160556170484856, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+    - target: {fileID: 7943679947457376489, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 5830160556170484856, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+    - target: {fileID: 7943679947457376489, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5830160556170484856, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+    - target: {fileID: 7943679947457376489, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5830160556170484856, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+    - target: {fileID: 7943679947457376489, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5830160556170484856, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+    - target: {fileID: 7943679947457376489, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5830160556170484856, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+    - target: {fileID: 7943679947457376489, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5830160556170484856, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+    - target: {fileID: 7943679947457376489, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6229491130094497607, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 6229491130094497607, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 7787592752514165895, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
-      propertyPath: m_Name
-      value: daibogposledniiprefab
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9be8298cd322b4742ab359619ac855c7, type: 3}
+  m_SourcePrefab: {fileID: 100100000, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1750682691209831794}
+  - {fileID: 5562815817452661295}
   - {fileID: 1581436676}
   - {fileID: 1052224373}
-  - {fileID: 871475024}
-  - {fileID: 1464895854}
-  - {fileID: 1529662}
-  - {fileID: 1928751823}
   - {fileID: 1436275766}
   - {fileID: 1052684741}
   - {fileID: 2069144597}
@@ -3652,3 +3487,6 @@ SceneRoots:
   - {fileID: 616870836}
   - {fileID: 616026288}
   - {fileID: 1918610549}
+  - {fileID: 1118241191}
+  - {fileID: 1169847167}
+  - {fileID: 1419051999}

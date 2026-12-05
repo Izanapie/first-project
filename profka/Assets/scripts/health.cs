@@ -30,7 +30,7 @@ public class health : MonoBehaviour
         spawnPosition = pos; // смена чекпоинта при условиях
     }
 
-    public void takedamage(int amount)
+    public void takedamage(int amount, float respawndelay = 2f)
     {
         if (dead) return;
 
@@ -41,11 +41,11 @@ public class health : MonoBehaviour
             dead = true;
             gunscript gun = GetComponentInChildren<gunscript>(); 
             if (gun != null) gun.dropweapon();
-            StartCoroutine(DieAndRespawn());
+            StartCoroutine(DieAndRespawn(respawndelay));
         }
     }
 
-    private IEnumerator DieAndRespawn()
+    private IEnumerator DieAndRespawn(float respawndelay)
     {
         dead = true;
 
@@ -61,7 +61,7 @@ public class health : MonoBehaviour
         rb.AddForce(Vector2.up * 6f, ForceMode2D.Impulse);
         rb.AddTorque(25f, ForceMode2D.Impulse);
 
-        yield return new WaitForSeconds(2f); // респавн через 2 секунды
+        yield return new WaitForSeconds(respawndelay); // респавн через респавнделей
 
         // респавно
         transform.position = spawnPosition;
