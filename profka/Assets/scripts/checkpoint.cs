@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class checkpoint : MonoBehaviour
 {
-    public Transform spawnpoint;
+    public Transform spawnpoint; // da
     void OnTriggerEnter2D(Collider2D collision)
     {
         health h = collision.GetComponentInParent<health>();
