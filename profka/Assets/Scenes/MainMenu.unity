@@ -4196,9 +4196,21 @@ MonoBehaviour:
   - skinname: "\u041F\u0440\u043E\u0441\u0442\u0438 \u044F \u043D\u0435 \u0437\u043D\u0430\u044E..."
     bodysprite: {fileID: -3604431706081718580, guid: 91d4414a1081df64d97ac031cd7b2a7a, type: 3}
     armsprite: {fileID: 3015177024873187116, guid: 24c0a25948cf1674b95e8e22f0bbcc51, type: 3}
-  - skinname: "\u042F \u043D\u0435 \u043F\u043E\u043D\u0438\u043C\u0430\u044E"
+  - skinname: "\u042F \u043D\u0435 \u043F\u043E\u043D\u0438\u043C\u0430\u044E..."
     bodysprite: {fileID: -8527442550737655860, guid: 57fd041980bd82e4a944ff7b4b0dbd8f, type: 3}
     armsprite: {fileID: -1603291472181913768, guid: 54d229ae8bbeff94a892fc337440165f, type: 3}
+  - skinname: "\u042D\u0442\u043E \u043D\u0435 \u043F\u043E\u0434\u0432\u0430\u043B..."
+    bodysprite: {fileID: 4605567264595555835, guid: eceeffdb1027f6c43b9485b9f90b76d6, type: 3}
+    armsprite: {fileID: 3015177024873187116, guid: d87749504b561dc4cb751542ab9bc8f0, type: 3}
+  - skinname: "\u0414\u043E\u0431\u0440\u043E \u0438 \u043F\u043E\u0437\u0438\u0442\u0438\u0432..."
+    bodysprite: {fileID: -12227570229074658, guid: 25c9e699b71f3cf4184f57d103a83b2c, type: 3}
+    armsprite: {fileID: 3015177024873187116, guid: f7ff6a9a4995192478ecea7951808a16, type: 3}
+  - skinname: "\u0423\u0431\u0438\u0439\u0446\u0430 \u0442\u043E\u0440\u0442\u043E\u0432..."
+    bodysprite: {fileID: -4299777970296759483, guid: b7500ed509959c545bc28de427d3f334, type: 3}
+    armsprite: {fileID: 3015177024873187116, guid: 111e59c7d4547d24fab534d03ce48dc9, type: 3}
+  - skinname: "\u0411\u043E\u044F\u0440\u0438\u043D\u044A"
+    bodysprite: {fileID: 2026660190453030161, guid: 0391af315fe69b1429c23a13eb5f23b8, type: 3}
+    armsprite: {fileID: 3015177024873187116, guid: 1eaace7bdecc0bf4aaacfbaf234f6e1d, type: 3}
   p1bodypreview: {fileID: 1088900744}
   p1armpreview: {fileID: 1154425436}
   p1nametext: {fileID: 529108697}
