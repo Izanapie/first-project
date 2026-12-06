@@ -22,7 +22,7 @@ public class modifiermanager : MonoBehaviour
     public GameObject p2darkmask;
     public WeaponData brickweapon;
 
-    [Header("объекты угроз и событий (выкл по умолчанию)")]
+    [Header("объекты угроз и событий")]
     public GameObject fallingballsObj;
     public GameObject bombardmentObj;
     public GameObject wormObj;
@@ -33,6 +33,7 @@ public class modifiermanager : MonoBehaviour
     public GameObject sniperObj;
 
     private bool lavamode = false;
+    private bool mirrormode = false;
     private float p1groundtimer = 0f;
     private float p2groundtimer = 0f;
 
@@ -40,12 +41,12 @@ public class modifiermanager : MonoBehaviour
     private health h2;
 
 
-    // 0:Дождь, 1:Луна, 2:Мячики, 3:x2 Скорость, 4:Тьма, 5:Зазеркалье,
+    // 0:Гололёд, 1:Луна, 2:Мячики, 3:x2 Скорость, 4:Тьма, 5:Зазеркалье,
     // 6:Бомбардировка, 7:Червяк, 8:Блок, 9:Свап, 10:Пол-лава, 11:Ветер,
     // 12:Ваншот, 13:Отдача, 14:Кирпичи, 15:Без аима, 16:Пьяное упр, 17:Старый Бог, 18:Снайпер
     private readonly string[] allnames = new string[]
     {
-        "Дождь",
+        "Гололёд",
         "Лунная гравитация",
         "Падающие мячики",
         "x2 скорость всего",
@@ -123,6 +124,7 @@ public class modifiermanager : MonoBehaviour
             int idx = Random.Range(0, pool.Count);
             int id = pool[idx];
             pool.RemoveAt(idx);
+            if (id == 17) continue;
 
             // исключаем конфликтующие пары
             if (id == 14 && result.Contains(15)) continue; // кирпич + без аима
@@ -145,10 +147,9 @@ public class modifiermanager : MonoBehaviour
     {
         switch (id)
         {
-            case 0: // Дождь
+            case 0: // Гололёд
                 if (p1move != null) p1move.friction = 0.998f;
                 if (p2move != null) p2move.friction = 0.998f;
-                if (rainparticles != null) rainparticles.SetActive(true);
                 break;
 
             case 1: // Лунная гравитация
@@ -172,6 +173,9 @@ public class modifiermanager : MonoBehaviour
                 break;
 
             case 5: // Зазеркалье (только визуал камер)
+                mirrormode = true;
+                foreach (var split in FindObjectsByType<splitscreen>()) 
+                    split.applysplit();
                 mirrorcam(cam1);
                 mirrorcam(cam2);
                 break;
@@ -257,7 +261,13 @@ public class modifiermanager : MonoBehaviour
         checklava(p1move, h1, ref p1groundtimer);
         checklava(p2move, h2, ref p2groundtimer);
     }
+    void LateUpdate() 
+    {
+        if (!mirrormode) return;
 
+        mirrorcam(cam1);
+        mirrorcam(cam2);
+    }
     void checklava(movement m, health h, ref float timer)
     {
         if (m == null || h == null || h.dead)

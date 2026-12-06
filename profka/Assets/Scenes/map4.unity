@@ -1571,8 +1571,8 @@ EdgeCollider2D:
   m_EdgeRadius: 0
   m_Points:
   - {x: -4.868011, y: 9.518915}
-  - {x: -4.8999496, y: 1.6006515}
-  - {x: 1.9645568, y: 1.6164643}
+  - {x: -4.9099674, y: 1.5926372}
+  - {x: 1.9775954, y: 1.5969067}
   - {x: 2.0378213, y: 1.9823341}
   - {x: 2.1683838, y: 2.0446904}
   - {x: 2.482158, y: 2.0279071}
@@ -4683,6 +4683,14 @@ PrefabInstance:
     - target: {fileID: 504933523991251009, guid: 1baebab95f42f774e84fb10a39989c5c, type: 3}
       propertyPath: m_Name
       value: i'mlosingmymind
+      objectReference: {fileID: 0}
+    - target: {fileID: 3879970200421523090, guid: 1baebab95f42f774e84fb10a39989c5c, type: 3}
+      propertyPath: aimrange
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 5959054022905912880, guid: 1baebab95f42f774e84fb10a39989c5c, type: 3}
+      propertyPath: aimrange
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 8733207226116058311, guid: 1baebab95f42f774e84fb10a39989c5c, type: 3}
       propertyPath: m_LocalPosition.x

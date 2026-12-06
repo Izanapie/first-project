@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-// карточка одного скина (тело + рука)
 [System.Serializable]
 public class SkinData
 {
@@ -13,7 +12,6 @@ public class SkinData
 
 public class matchsetup : MonoBehaviour
 {
-    // выбранные скины (хранятся между сценами)
     public static SkinData p1skin;
     public static SkinData p2skin;
 
@@ -25,17 +23,18 @@ public class matchsetup : MonoBehaviour
 
     [Header("предпросмотр 1 игрока")]
     public Image p1bodypreview;
-    public Image p1armpreview;      // опционально, если хочешь видеть и руку в меню
+    public Image p1armpreview;
+    public TMP_Text p1nametext;//название скина P1
 
     [Header("предпросмотр 2 игрока")]
     public Image p2bodypreview;
-    public Image p2armpreview;      // опционально
+    public Image p2armpreview;
+    public TMP_Text p2nametext;//  название скина P2
 
     [Header("тексты настроек матча")]
-    public TMP_Text roundstext;     // сколько очков для победы
-    public TMP_Text modtext;        // сложность модификаторов
+    public TMP_Text roundstext;// сколько очков для победы
+    public TMP_Text modtext;  // сложность модификаторов
 
-    // 0 = выкл, 1 = лёгкий (1), 2 = средний (2-3), 3 = тяжёлый (3-5)
     private string[] modnames = new string[]
     {
         "Без модификаторов",
@@ -44,7 +43,7 @@ public class matchsetup : MonoBehaviour
         "Тяжёлый (3-5 модов)"
     };
 
-    void Start()
+    void Awake()
     {
         updateskins();
         updateroundsui();
@@ -121,16 +120,18 @@ public class matchsetup : MonoBehaviour
 
         if (p1bodypreview != null && p1skin.bodysprite != null) p1bodypreview.sprite = p1skin.bodysprite;
         if (p1armpreview != null && p1skin.armsprite != null) p1armpreview.sprite = p1skin.armsprite;
+        if (p1nametext != null) p1nametext.text = p1skin.skinname;
 
         if (p2bodypreview != null && p2skin.bodysprite != null) p2bodypreview.sprite = p2skin.bodysprite;
         if (p2armpreview != null && p2skin.armsprite != null) p2armpreview.sprite = p2skin.armsprite;
+        if (p2nametext != null) p2nametext.text = p2skin.skinname;
     }
 
     void updateroundsui()
     {
         if (roundstext != null)
         {
-            roundstext.text = "До побед: " + gamemanager.targetscore;
+            roundstext.text = "Побед для матча: " + gamemanager.targetscore;
         }
     }
 

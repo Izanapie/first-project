@@ -1,19 +1,17 @@
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
 public class menu : MonoBehaviour
 {
     [Header("панели меню")]
-    public GameObject mainpanel; // главная (Играть / Настройки / Выход)
-    public GameObject setuppanel; // выбор скинов, раундов и модов
+    public GameObject mainpanel;// главная (Играть / Настройки / Выход)
+    public GameObject setuppanel;// выбор скинов, раундов и модов
     public GameObject settingspanel;// настройки звука и сплитскрина
 
     [Header("настройки")]
-    public Slider volumeslider;// ползунок громкости
-
-    public Image horizbtnimage;
-    public Image vertbtnimage;
+    public Slider volumeslider; // ползунок громкости
+    public Button horizbtn;// кнопка "Горизонтальный"
+    public Button vertbtn; // кнопка "Вертикальный"
 
     void Start()
     {
@@ -49,36 +47,54 @@ public class menu : MonoBehaviour
         if (mainpanel != null) mainpanel.SetActive(false);
         if (setuppanel != null) setuppanel.SetActive(false);
         if (settingspanel != null) settingspanel.SetActive(true);
+        updatesplitbuttons();
     }
 
-    // звук и сплитскрин 
+    // --- звук и сплитскрин ---
 
     public void setvolume(float vol)
     {
         AudioListener.volume = vol;
     }
 
-    public void sethorizontal()        
+    public void sethorizontal()
     {
         splitscreen.horizontal = true;
         updatesplitbuttons();
     }
-    public void setvertical()          
+
+    public void setvertical()
     {
         splitscreen.horizontal = false;
         updatesplitbuttons();
     }
 
-    void updatesplitbuttons()           // [*] подсветка активной кнопки и затемнение второй
+    void updatesplitbuttons()
     {
-        Color active = Color.white;
-        Color inactive = new Color(0.45f, 0.45f, 0.45f, 1f);
+        setbuttonstate(horizbtn, splitscreen.horizontal);
+        setbuttonstate(vertbtn, !splitscreen.horizontal);
+    }
 
-        if (horizbtnimage != null)
-            horizbtnimage.color = splitscreen.horizontal ? active : inactive;
+    void setbuttonstate(Button btn, bool isselected)
+    {
+        if (btn == null) return;
 
-        if (vertbtnimage != null)
-            vertbtnimage.color = !splitscreen.horizontal ? active : inactive;
+        Color normal = Color.white;
+        Color darkened = new Color(0.45f, 0.45f, 0.45f, 1f);
+
+        btn.interactable = !isselected;
+
+        if (btn.image != null)
+        {
+            btn.image.color = isselected ? darkened : normal;
+        }
+
+        ColorBlock cb = btn.colors;
+        cb.normalColor = Color.white;
+        cb.highlightedColor = new Color(0.9f, 0.9f, 0.9f, 1f);
+        cb.pressedColor = new Color(0.75f, 0.75f, 0.75f, 1f);
+        cb.disabledColor = Color.white;
+        btn.colors = cb;
     }
 
     public void quitgame()

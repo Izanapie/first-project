@@ -2913,7 +2913,7 @@ Transform:
   m_GameObject: {fileID: 1340319953}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 133.33, y: -10.2, z: 0}
+  m_LocalPosition: {x: 133.33, y: -10.3, z: 0}
   m_LocalScale: {x: 4, y: 4, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4393,6 +4393,14 @@ PrefabInstance:
     - target: {fileID: 788326879372708131, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
       propertyPath: m_Name
       value: daibogposledniiprefab
+      objectReference: {fileID: 0}
+    - target: {fileID: 6794928434427984476, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
+      propertyPath: aimrange
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 7248162919330321900, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
+      propertyPath: aimrange
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 7943679947457376489, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
       propertyPath: m_LocalPosition.x
