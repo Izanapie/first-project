@@ -9,7 +9,8 @@ public class WeaponData
     public Sprite gunsprite;// спрайт
     public Vector2 firepointpos;// сдвиг дула чтобы подогнать под спрайт
     public GameObject projectileprefab;// префаб 
-
+    public AudioClip shootsound;
+    [Range(0f, 1f)] public float shootvolume = 1f;
     public int maxammo = 6;// патроны в обойме
     public int projpershot = 1;// снарядов за выстрел
     public float spreadangle = 3f;// разброс
@@ -25,6 +26,7 @@ public class gunscript : MonoBehaviour
     public Transform firepoint;// откуда летят пули
     public SpriteRenderer gunrenderer;// SpriteRenderer на gunholder
     public Rigidbody2D playerrb;// кто стреляет для отдачи
+    public AudioSource sfx;
     public bool player1 = true;// 1 или 2 игрок
 
     [Header("наводка")]
@@ -41,6 +43,8 @@ public class gunscript : MonoBehaviour
 
     // текущие статы по названию понятно что есть что
     private GameObject projectileprefab;
+    private AudioClip shootsound;
+    private float shootvolume = 1f;
     private int curammo;
     private int projpershot;
     private float spreadangle;
@@ -56,6 +60,11 @@ public class gunscript : MonoBehaviour
         if (playerrb != null) movescript = playerrb.GetComponent<movement>();
         if (armrb != null) armrb.angularDamping = hasweapon ? aimdamping : freedamping;
 
+        // гарантируем  источник звука на руке
+        if (sfx == null) sfx = GetComponent<AudioSource>();
+        if (sfx == null) sfx = gameObject.AddComponent<AudioSource>();
+        sfx.playOnAwake = false;
+        sfx.spatialBlend = 0f;
         // на старте руки пустые
         if (!hasweapon && gunrenderer != null)
         {
@@ -121,6 +130,10 @@ public class gunscript : MonoBehaviour
     {
         onzipline = false;
         curammo--;
+        if (sfx != null && shootsound != null)
+        {
+            sfx.PlayOneShot(shootsound, shootvolume);
+        }
 
         for (int i = 0; i < projpershot; i++)
         {
@@ -161,6 +174,8 @@ public class gunscript : MonoBehaviour
     {
         projectileprefab = data.projectileprefab;
         curammo = data.maxammo;
+        shootsound = data.shootsound;
+        shootvolume = data.shootvolume > 0f ? data.shootvolume : 1f;
         projpershot = data.projpershot;
         spreadangle = data.spreadangle;
         firecooldown = data.firecooldown;

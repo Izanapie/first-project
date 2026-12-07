@@ -2243,6 +2243,8 @@ MonoBehaviour:
     gunsprite: {fileID: -4854829337826818713, guid: 158b9553cb8eceb43b1dc3bad16d16ae, type: 3}
     firepointpos: {x: 0.09, y: 0}
     projectileprefab: {fileID: 1656622284205146595, guid: 4fba79cee83179f4eb96a2f5365c3f2c, type: 3}
+    shootsound: {fileID: 8300000, guid: 414152045e1178d418cbf54d774f5e78, type: 3}
+    shootvolume: 0.47
     maxammo: 6
     projpershot: 1
     spreadangle: 5
@@ -2252,6 +2254,8 @@ MonoBehaviour:
     gunsprite: {fileID: -7627819191866995224, guid: f8e4e59c052c9df438b4d50604b3c09b, type: 3}
     firepointpos: {x: 0.35, y: 0}
     projectileprefab: {fileID: 1656622284205146595, guid: d1e2c23b21b926745893b7039e11f410, type: 3}
+    shootsound: {fileID: 8300000, guid: 3d21649d9dff5a541b7f4d0137cc76a5, type: 3}
+    shootvolume: 0.75
     maxammo: 2
     projpershot: 1
     spreadangle: 2
@@ -2261,6 +2265,8 @@ MonoBehaviour:
     gunsprite: {fileID: 1275589539659018210, guid: c2de70e3661aea54bbb60076859a7440, type: 3}
     firepointpos: {x: 0.2, y: 0}
     projectileprefab: {fileID: 1656622284205146595, guid: c60aa6a7bf1657c42b86cd10af9e4ade, type: 3}
+    shootsound: {fileID: 8300000, guid: 3c7bd68f14e0df44485e69f831560cab, type: 3}
+    shootvolume: 1
     maxammo: 2
     projpershot: 5
     spreadangle: 15
@@ -2270,6 +2276,8 @@ MonoBehaviour:
     gunsprite: {fileID: -4950765916291226686, guid: 3982b4fd0dcd70e4b82c9a3c9fb46652, type: 3}
     firepointpos: {x: 0.2, y: 0}
     projectileprefab: {fileID: 1656622284205146595, guid: eb0057849a0ff5a47ad676df789ff89b, type: 3}
+    shootsound: {fileID: 8300000, guid: b724459fc0b78294dbb27ffc5c39205e, type: 3}
+    shootvolume: 0.51
     maxammo: 2
     projpershot: 1
     spreadangle: 10
@@ -2279,6 +2287,8 @@ MonoBehaviour:
     gunsprite: {fileID: -1572391234087474867, guid: f0df5929bd8f44a41aa35f34daefa15e, type: 3}
     firepointpos: {x: 0, y: 0}
     projectileprefab: {fileID: 1656622284205146595, guid: 40bf7b5527c013447ad25a5bab9d7274, type: 3}
+    shootsound: {fileID: 8300000, guid: b724459fc0b78294dbb27ffc5c39205e, type: 3}
+    shootvolume: 0.55
     maxammo: 1
     projpershot: 1
     spreadangle: 10
@@ -2288,6 +2298,8 @@ MonoBehaviour:
     gunsprite: {fileID: 7591463974754732465, guid: ea44c72f50faf9343876436499f7a320, type: 3}
     firepointpos: {x: 0, y: 0}
     projectileprefab: {fileID: 1656622284205146595, guid: 676fa5aa9bb2f6242b5958740e3b43d6, type: 3}
+    shootsound: {fileID: 8300000, guid: 414152045e1178d418cbf54d774f5e78, type: 3}
+    shootvolume: 0.47
     maxammo: 10
     projpershot: 1
     spreadangle: 10
@@ -2297,6 +2309,8 @@ MonoBehaviour:
     gunsprite: {fileID: 761100573506273824, guid: 4245f9f19eac239418539785c644b710, type: 3}
     firepointpos: {x: 0, y: 0}
     projectileprefab: {fileID: 3568713675693504109, guid: ecc8f2f1d2522094faa54f5b558ad652, type: 3}
+    shootsound: {fileID: 8300000, guid: b724459fc0b78294dbb27ffc5c39205e, type: 3}
+    shootvolume: 0.42
     maxammo: 2
     projpershot: 1
     spreadangle: 10
@@ -2460,6 +2474,8 @@ MonoBehaviour:
     gunsprite: {fileID: -4854829337826818713, guid: 158b9553cb8eceb43b1dc3bad16d16ae, type: 3}
     firepointpos: {x: 0.09, y: 0}
     projectileprefab: {fileID: 1656622284205146595, guid: 4fba79cee83179f4eb96a2f5365c3f2c, type: 3}
+    shootsound: {fileID: 8300000, guid: 414152045e1178d418cbf54d774f5e78, type: 3}
+    shootvolume: 0.47
     maxammo: 6
     projpershot: 1
     spreadangle: 5
@@ -2469,6 +2485,8 @@ MonoBehaviour:
     gunsprite: {fileID: -7627819191866995224, guid: f8e4e59c052c9df438b4d50604b3c09b, type: 3}
     firepointpos: {x: 0.35, y: 0}
     projectileprefab: {fileID: 1656622284205146595, guid: d1e2c23b21b926745893b7039e11f410, type: 3}
+    shootsound: {fileID: 8300000, guid: 3d21649d9dff5a541b7f4d0137cc76a5, type: 3}
+    shootvolume: 0.75
     maxammo: 2
     projpershot: 1
     spreadangle: 2
@@ -2478,6 +2496,8 @@ MonoBehaviour:
     gunsprite: {fileID: 1275589539659018210, guid: c2de70e3661aea54bbb60076859a7440, type: 3}
     firepointpos: {x: 0.2, y: 0}
     projectileprefab: {fileID: 1656622284205146595, guid: c60aa6a7bf1657c42b86cd10af9e4ade, type: 3}
+    shootsound: {fileID: 8300000, guid: 3c7bd68f14e0df44485e69f831560cab, type: 3}
+    shootvolume: 1
     maxammo: 2
     projpershot: 5
     spreadangle: 15
@@ -2487,6 +2507,8 @@ MonoBehaviour:
     gunsprite: {fileID: -4950765916291226686, guid: 3982b4fd0dcd70e4b82c9a3c9fb46652, type: 3}
     firepointpos: {x: 0.2, y: 0}
     projectileprefab: {fileID: 1656622284205146595, guid: eb0057849a0ff5a47ad676df789ff89b, type: 3}
+    shootsound: {fileID: 8300000, guid: b724459fc0b78294dbb27ffc5c39205e, type: 3}
+    shootvolume: 0.51
     maxammo: 2
     projpershot: 1
     spreadangle: 10
@@ -2496,6 +2518,8 @@ MonoBehaviour:
     gunsprite: {fileID: -1572391234087474867, guid: f0df5929bd8f44a41aa35f34daefa15e, type: 3}
     firepointpos: {x: 0, y: 0}
     projectileprefab: {fileID: 1656622284205146595, guid: 40bf7b5527c013447ad25a5bab9d7274, type: 3}
+    shootsound: {fileID: 8300000, guid: b724459fc0b78294dbb27ffc5c39205e, type: 3}
+    shootvolume: 0.55
     maxammo: 1
     projpershot: 1
     spreadangle: 10
@@ -2505,6 +2529,8 @@ MonoBehaviour:
     gunsprite: {fileID: 7591463974754732465, guid: ea44c72f50faf9343876436499f7a320, type: 3}
     firepointpos: {x: 0, y: 0}
     projectileprefab: {fileID: 1656622284205146595, guid: 676fa5aa9bb2f6242b5958740e3b43d6, type: 3}
+    shootsound: {fileID: 8300000, guid: 414152045e1178d418cbf54d774f5e78, type: 3}
+    shootvolume: 0.47
     maxammo: 10
     projpershot: 1
     spreadangle: 10
@@ -2514,6 +2540,8 @@ MonoBehaviour:
     gunsprite: {fileID: 761100573506273824, guid: 4245f9f19eac239418539785c644b710, type: 3}
     firepointpos: {x: 0, y: 0}
     projectileprefab: {fileID: 3568713675693504109, guid: ecc8f2f1d2522094faa54f5b558ad652, type: 3}
+    shootsound: {fileID: 8300000, guid: b724459fc0b78294dbb27ffc5c39205e, type: 3}
+    shootvolume: 0.42
     maxammo: 2
     projpershot: 1
     spreadangle: 10
@@ -2955,6 +2983,8 @@ MonoBehaviour:
     gunsprite: {fileID: -4854829337826818713, guid: 158b9553cb8eceb43b1dc3bad16d16ae, type: 3}
     firepointpos: {x: 0.09, y: 0}
     projectileprefab: {fileID: 1656622284205146595, guid: 4fba79cee83179f4eb96a2f5365c3f2c, type: 3}
+    shootsound: {fileID: 8300000, guid: 414152045e1178d418cbf54d774f5e78, type: 3}
+    shootvolume: 0.47
     maxammo: 6
     projpershot: 1
     spreadangle: 5
@@ -2964,6 +2994,8 @@ MonoBehaviour:
     gunsprite: {fileID: -7627819191866995224, guid: f8e4e59c052c9df438b4d50604b3c09b, type: 3}
     firepointpos: {x: 0.35, y: 0}
     projectileprefab: {fileID: 1656622284205146595, guid: d1e2c23b21b926745893b7039e11f410, type: 3}
+    shootsound: {fileID: 8300000, guid: 3d21649d9dff5a541b7f4d0137cc76a5, type: 3}
+    shootvolume: 0.75
     maxammo: 2
     projpershot: 1
     spreadangle: 2
@@ -2973,6 +3005,8 @@ MonoBehaviour:
     gunsprite: {fileID: 1275589539659018210, guid: c2de70e3661aea54bbb60076859a7440, type: 3}
     firepointpos: {x: 0.2, y: 0}
     projectileprefab: {fileID: 1656622284205146595, guid: c60aa6a7bf1657c42b86cd10af9e4ade, type: 3}
+    shootsound: {fileID: 8300000, guid: 3c7bd68f14e0df44485e69f831560cab, type: 3}
+    shootvolume: 1
     maxammo: 2
     projpershot: 5
     spreadangle: 15
@@ -2982,6 +3016,8 @@ MonoBehaviour:
     gunsprite: {fileID: -4950765916291226686, guid: 3982b4fd0dcd70e4b82c9a3c9fb46652, type: 3}
     firepointpos: {x: 0.2, y: 0}
     projectileprefab: {fileID: 1656622284205146595, guid: eb0057849a0ff5a47ad676df789ff89b, type: 3}
+    shootsound: {fileID: 8300000, guid: b724459fc0b78294dbb27ffc5c39205e, type: 3}
+    shootvolume: 0.51
     maxammo: 2
     projpershot: 1
     spreadangle: 10
@@ -2991,6 +3027,8 @@ MonoBehaviour:
     gunsprite: {fileID: -1572391234087474867, guid: f0df5929bd8f44a41aa35f34daefa15e, type: 3}
     firepointpos: {x: 0, y: 0}
     projectileprefab: {fileID: 1656622284205146595, guid: 40bf7b5527c013447ad25a5bab9d7274, type: 3}
+    shootsound: {fileID: 8300000, guid: b724459fc0b78294dbb27ffc5c39205e, type: 3}
+    shootvolume: 0.55
     maxammo: 1
     projpershot: 1
     spreadangle: 10
@@ -3000,6 +3038,8 @@ MonoBehaviour:
     gunsprite: {fileID: 7591463974754732465, guid: ea44c72f50faf9343876436499f7a320, type: 3}
     firepointpos: {x: 0, y: 0}
     projectileprefab: {fileID: 1656622284205146595, guid: 676fa5aa9bb2f6242b5958740e3b43d6, type: 3}
+    shootsound: {fileID: 8300000, guid: 414152045e1178d418cbf54d774f5e78, type: 3}
+    shootvolume: 0.47
     maxammo: 10
     projpershot: 1
     spreadangle: 10
@@ -3009,6 +3049,8 @@ MonoBehaviour:
     gunsprite: {fileID: 761100573506273824, guid: 4245f9f19eac239418539785c644b710, type: 3}
     firepointpos: {x: 0, y: 0}
     projectileprefab: {fileID: 3568713675693504109, guid: ecc8f2f1d2522094faa54f5b558ad652, type: 3}
+    shootsound: {fileID: 8300000, guid: b724459fc0b78294dbb27ffc5c39205e, type: 3}
+    shootvolume: 0.42
     maxammo: 2
     projpershot: 1
     spreadangle: 10
@@ -4390,9 +4432,69 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 571386156074830162, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
+      propertyPath: weapons.Array.data[0].shootsound
+      value: 
+      objectReference: {fileID: 8300000, guid: 414152045e1178d418cbf54d774f5e78, type: 3}
+    - target: {fileID: 571386156074830162, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
+      propertyPath: weapons.Array.data[1].shootsound
+      value: 
+      objectReference: {fileID: 8300000, guid: 3d21649d9dff5a541b7f4d0137cc76a5, type: 3}
+    - target: {fileID: 571386156074830162, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
+      propertyPath: weapons.Array.data[2].shootsound
+      value: 
+      objectReference: {fileID: 8300000, guid: 3c7bd68f14e0df44485e69f831560cab, type: 3}
+    - target: {fileID: 571386156074830162, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
+      propertyPath: weapons.Array.data[3].shootsound
+      value: 
+      objectReference: {fileID: 8300000, guid: b724459fc0b78294dbb27ffc5c39205e, type: 3}
+    - target: {fileID: 571386156074830162, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
+      propertyPath: weapons.Array.data[4].shootsound
+      value: 
+      objectReference: {fileID: 8300000, guid: b724459fc0b78294dbb27ffc5c39205e, type: 3}
+    - target: {fileID: 571386156074830162, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
+      propertyPath: weapons.Array.data[5].shootsound
+      value: 
+      objectReference: {fileID: 8300000, guid: 414152045e1178d418cbf54d774f5e78, type: 3}
+    - target: {fileID: 571386156074830162, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
+      propertyPath: weapons.Array.data[6].shootsound
+      value: 
+      objectReference: {fileID: 8300000, guid: b724459fc0b78294dbb27ffc5c39205e, type: 3}
+    - target: {fileID: 571386156074830162, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
+      propertyPath: weapons.Array.data[0].shootvolume
+      value: 0.47
+      objectReference: {fileID: 0}
+    - target: {fileID: 571386156074830162, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
+      propertyPath: weapons.Array.data[1].shootvolume
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 571386156074830162, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
+      propertyPath: weapons.Array.data[3].shootvolume
+      value: 0.51
+      objectReference: {fileID: 0}
+    - target: {fileID: 571386156074830162, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
+      propertyPath: weapons.Array.data[4].shootvolume
+      value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 571386156074830162, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
+      propertyPath: weapons.Array.data[5].shootvolume
+      value: 0.47
+      objectReference: {fileID: 0}
+    - target: {fileID: 571386156074830162, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
+      propertyPath: weapons.Array.data[6].shootvolume
+      value: 0.42
+      objectReference: {fileID: 0}
     - target: {fileID: 788326879372708131, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
       propertyPath: m_Name
       value: daibogposledniiprefab
+      objectReference: {fileID: 0}
+    - target: {fileID: 4986286135324735881, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
+      propertyPath: brickweapon.shootsound
+      value: 
+      objectReference: {fileID: 8300000, guid: b724459fc0b78294dbb27ffc5c39205e, type: 3}
+    - target: {fileID: 4986286135324735881, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
+      propertyPath: brickweapon.shootvolume
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 6794928434427984476, guid: f23e35a2c0b4e2642a79f8fc7eba5f2b, type: 3}
       propertyPath: aimrange
